@@ -9,3 +9,6 @@ desktop.ini
 
 # Node (not used now, but safe to ignore if you add tooling later)
 node_modules/
+
+# Claude Code local config
+.claude/
