@@ -293,10 +293,15 @@
     if (c.certificatePdf) {
       // Hide the PDF viewer's toolbar + thumbnail pane and fit page 1 to the
       // frame width so it reads like a certificate image, not a document viewer.
+      // <object> shows the fallback (a button) on browsers that can't embed PDFs.
+      var pdfHash = '#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1';
       frame = '<div class="cert-frame">' + bar + esc(c.name) + '</div>' +
-              '<iframe class="cert-pdf" src="' + esc(c.certificatePdf) +
-              '#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1" title="' + esc(c.name) +
-              ' certificate" loading="lazy"></iframe></div>';
+              '<object class="cert-pdf" data="' + esc(c.certificatePdf) + pdfHash + '" type="application/pdf">' +
+                '<div class="pdf-fallback"><div style="font-size:2rem;margin-bottom:8px">📄</div>' +
+                  '<p style="margin:0 0 14px">Your browser can\'t preview the certificate here.</p>' +
+                  '<a class="btn btn-primary" href="' + esc(c.certificatePdf) + '" target="_blank" rel="noopener">Open certificate (PDF) ↗</a>' +
+                '</div>' +
+              '</object></div>';
     } else if (c.certificate) {
       frame = '<div class="cert-frame">' + bar + esc(c.name) + '</div>' +
               '<a href="' + verify + '" target="_blank" rel="noopener" title="Open official certificate">' +
