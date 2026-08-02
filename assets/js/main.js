@@ -291,8 +291,11 @@
       '</div></div>';
     var frame;
     if (c.certificatePdf) {
+      // Hide the PDF viewer's toolbar + thumbnail pane and fit page 1 to the
+      // frame width so it reads like a certificate image, not a document viewer.
       frame = '<div class="cert-frame">' + bar + esc(c.name) + '</div>' +
-              '<iframe src="' + esc(c.certificatePdf) + '#view=FitH" title="' + esc(c.name) +
+              '<iframe class="cert-pdf" src="' + esc(c.certificatePdf) +
+              '#toolbar=0&navpanes=0&scrollbar=0&view=FitH&page=1" title="' + esc(c.name) +
               ' certificate" loading="lazy"></iframe></div>';
     } else if (c.certificate) {
       frame = '<div class="cert-frame">' + bar + esc(c.name) + '</div>' +

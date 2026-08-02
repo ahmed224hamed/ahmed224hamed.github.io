@@ -336,6 +336,13 @@ p  { margin: 0 0 1em; }
   aspect-ratio: 16/10; display: grid; place-items: center; text-align: center; padding: 32px; color: var(--muted);
 }
 .cert-frame iframe { width: 100%; height: 520px; border: 0; display: block; background: #fff; }
+/* certificate PDFs: landscape ratio so page 1 fills the box like a photo */
+.cert-frame iframe.cert-pdf {
+  aspect-ratio: 11 / 8.5;
+  height: auto;
+  min-height: 360px;
+  background: #f2f3f5;
+}
 .detail-title { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .detail-title h1 { margin: 0; }
 .cert-head-badge { width: 74px; height: 74px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 3px 8px rgba(0,0,0,.2)); }
@@ -482,7 +489,7 @@ p  { margin: 0 0 1em; }
 
   .gallery { grid-template-columns: 1fr; }
   .cert-frame .cert-img { max-height: 420px; padding: 12px; }
-  .cert-frame iframe { height: 420px; }
+  .cert-frame iframe:not(.cert-pdf) { height: 420px; }
   .doc-preview { flex-direction: column; align-items: flex-start; gap: 12px; }
   .doc-preview .doc-meta { min-width: 0; }
   .doc-preview .btn { width: 100%; justify-content: center; }
