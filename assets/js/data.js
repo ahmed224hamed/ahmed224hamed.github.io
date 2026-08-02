@@ -127,8 +127,7 @@ window.SITE_DATA = {
              "visualisation, with hands-on SQL, spreadsheets, and R. Adds a rigorous data " +
              "foundation to financial analysis work.",
       skills: ["Data Analysis", "SQL", "Data Cleaning", "Data Visualisation"],
-      // No public verification link — the certificate PDF is the artifact.
-      verifyUrl: "",
+      verifyUrl: "https://www.coursera.org/account/accomplishments/professional-cert/J1KUSKJXQ65V",
       certificatePdf: "assets/docs/google-data-analytics.pdf",
       image: ""
     },
@@ -142,8 +141,7 @@ window.SITE_DATA = {
              "interactive dashboards, and turning raw data into clear reporting for " +
              "stakeholders. Directly applied to cash-flow and KPI dashboards.",
       skills: ["Power BI", "DAX", "Data Modelling", "Dashboards"],
-      // No public verification link — the certificate PDF is the artifact.
-      verifyUrl: "",
+      verifyUrl: "https://www.udacity.com/certificate/e/021e517a-4c8c-11ee-a6e3-7bbe3b77f0c1",
       certificatePdf: "assets/docs/power-bi.pdf",
       image: ""
     }
