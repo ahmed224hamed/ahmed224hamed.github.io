@@ -282,15 +282,19 @@
         esc(badgeSrc.slice(1).join("|")) + '" alt="" onerror="window.__certImgError(this)">'
       : '';
 
-    // Certificate scan shown BEFORE the official link. Falls back to a small
-    // note (not a broken image) when the scan file hasn't been added yet.
+    // Certificate shown BEFORE the official link: an image, an embedded PDF,
+    // or a short note (never a broken image) when nothing is added yet.
     var note =
       '<div class="placeholder"NOTESTYLE><div>' +
         '<div style="font-size:2rem;margin-bottom:8px">🎓</div>' +
-        '<p style="margin:0">Certificate image not added yet — use the button below to view the official copy.</p>' +
+        '<p style="margin:0">Certificate not added yet — use the button below to view the official copy.</p>' +
       '</div></div>';
     var frame;
-    if (c.certificate) {
+    if (c.certificatePdf) {
+      frame = '<div class="cert-frame">' + bar + esc(c.name) + '</div>' +
+              '<iframe src="' + esc(c.certificatePdf) + '#view=FitH" title="' + esc(c.name) +
+              ' certificate" loading="lazy"></iframe></div>';
+    } else if (c.certificate) {
       frame = '<div class="cert-frame">' + bar + esc(c.name) + '</div>' +
               '<a href="' + verify + '" target="_blank" rel="noopener" title="Open official certificate">' +
                 '<img class="cert-img" src="' + esc(c.certificate) + '" alt="' + esc(c.name) +
@@ -300,6 +304,11 @@
       frame = '<div class="cert-frame">' + bar + 'Official certificate</div>' +
               note.replace('NOTESTYLE', '') + '</div>';
     }
+
+    // Primary action button: the actual certificate PDF if present, else the
+    // official (verifiable) link.
+    var certDoc = esc(c.certificatePdf || c.verifyUrl || "#");
+    var certDocLabel = c.certificatePdf ? "View certificate (PDF) ↗" : "Open the official certificate ↗";
 
     root.innerHTML =
       '<section class="detail-hero"><div class="container">' +
@@ -312,8 +321,8 @@
           '<h2>About this certificate</h2>' +
           '<p>' + esc(c.about || c.summary) + '</p>' +
           '<h2>Certificate</h2>' + frame +
-          '<div class="cert-actions"><a class="btn btn-primary" href="' + verify +
-            '" target="_blank" rel="noopener">Open the official certificate ↗</a></div>' +
+          '<div class="cert-actions"><a class="btn btn-primary" href="' + certDoc +
+            '" target="_blank" rel="noopener">' + certDocLabel + '</a></div>' +
         '</div>' +
         '<aside class="detail-side">' +
           (c.credentialId ?
@@ -322,7 +331,7 @@
               (c.year ? '<li><span class="muted">Issued</span><br>' + esc(c.year) + '</li>' : '') +
             '</ul>' : '') +
           '<h4>Skills covered</h4>' + (tags(c.skills) || '<p class="muted">—</p>') +
-          '<div style="margin-top:18px"><a class="btn btn-accent" style="width:100%;justify-content:center" href="' + esc(c.verifyUrl || "#") + '" target="_blank" rel="noopener">View official copy ↗</a></div>' +
+          '<div style="margin-top:18px"><a class="btn btn-accent" style="width:100%;justify-content:center" href="' + certDoc + '" target="_blank" rel="noopener">' + (c.certificatePdf ? "View certificate (PDF) ↗" : "View official copy ↗") + '</a></div>' +
           '<div style="margin-top:10px"><a class="btn btn-outline" style="width:100%;justify-content:center" href="certificates.html">← All certificates</a></div>' +
         '</aside>' +
       '</div></section>';

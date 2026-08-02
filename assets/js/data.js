@@ -73,9 +73,11 @@ window.SITE_DATA = {
      verifyUrl : link to the OFFICIAL certificate / verification page.
                  (This is the "view a copy on the main website" button.)
      image     : OPTIONAL badge icon (small, shown beside the name). "" = none.
-     certificate : OPTIONAL full certificate image shown on the detail page
-                 before the official-certificate button. "" = show a note + button.
-                 (You can upload these on your hosting platform later.)
+     certificate    : OPTIONAL certificate IMAGE (jpg/png) shown on the detail
+                 page before the official-certificate button.
+     certificatePdf : OPTIONAL certificate PDF (embedded on the detail page).
+                 Use this instead of `certificate` when the file is a PDF.
+                 If neither is set, the page shows a note + the official link.
      ----------------------------------------------------------------------- */
   certificates: [
     {
@@ -92,10 +94,10 @@ window.SITE_DATA = {
              "model built from scratch with forecasting assumptions.",
       skills: ["3-Statement Modelling", "DCF Valuation", "Forecasting", "Scenario Analysis", "Excel"],
       verifyUrl: "http://credentials.corporatefinanceinstitute.com/1855e4b0-d863-4578-9811-b3b515c7d3f4#acc.mRjxBuh1",
-      // No badge for now. To show the full certificate on the detail page later,
-      // upload the scan on your host and set: certificate: "assets/img/fmva-certificate.jpg"
-      image: "",
-      certificate: ""
+      // Certificate IMAGE — shows on the detail page. Save your FMVA image as:
+      //   assets/img/certs/fmva.jpg   (or .png — then change the extension here)
+      certificate: "assets/img/certs/fmva.jpg",
+      image: ""
     },
     {
       id: "fpap",
@@ -111,23 +113,9 @@ window.SITE_DATA = {
              "NASBA (CPE Sponsor) and Walbrook Learning Centre.",
       skills: ["Budgeting & Forecasting", "Variance Analysis", "Management Reporting", "Business Partnering"],
       verifyUrl: "http://credentials.corporatefinanceinstitute.com/d04ceb0f-743c-4349-bf8c-bd022be58f91#acc.HEkDtxoG",
-      // No badge for now. To show the full certificate on the detail page later,
-      // upload the scan on your host and set: certificate: "assets/img/fpap-certificate.jpg"
-      image: "",
-      certificate: ""
-    },
-    {
-      id: "ai-for-finance",
-      name: "AI for Finance Specialization",
-      issuer: "Corporate Finance Institute (CFI)",
-      year: "",
-      summary: "Applying AI and automation to financial forecasting and workflows.",
-      about: "A specialization on applying artificial intelligence and automation within finance — " +
-             "using AI-assisted forecasting, streamlining repetitive financial workflows, and " +
-             "integrating modern tooling into analysis and reporting processes.",
-      skills: ["AI for Finance", "Forecasting", "Workflow Automation"],
-      verifyUrl: "http://credentials.corporatefinanceinstitute.com/cb87dd3c-0aba-4f6c-9e13-4ca1bf181def#acc.Xu48zCnG",
-      // No badge for this one — leave image empty.
+      // Certificate IMAGE — shows on the detail page. Save your FPAP image as:
+      //   assets/img/certs/fpap.jpg   (or .png — then change the extension here)
+      certificate: "assets/img/certs/fpap.jpg",
       image: ""
     },
     {
@@ -142,7 +130,8 @@ window.SITE_DATA = {
              "foundation to financial analysis work.",
       skills: ["Data Analysis", "SQL", "Data Cleaning", "Data Visualisation"],
       verifyUrl: "https://www.coursera.org/",
-      // No badge for now.
+      // Certificate is a PDF (embedded on the detail page).
+      certificatePdf: "assets/docs/google-data-analytics.pdf",
       image: ""
     },
     {
@@ -156,7 +145,8 @@ window.SITE_DATA = {
              "stakeholders. Directly applied to cash-flow and KPI dashboards.",
       skills: ["Power BI", "DAX", "Data Modelling", "Dashboards"],
       verifyUrl: "https://www.udacity.com/",
-      // No badge for this one — leave image empty.
+      // Certificate is a PDF (embedded on the detail page).
+      certificatePdf: "assets/docs/power-bi.pdf",
       image: ""
     }
   ],
