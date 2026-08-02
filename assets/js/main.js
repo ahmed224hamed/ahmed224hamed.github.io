@@ -441,19 +441,39 @@
   }
 
   /* ---------- CONTACT ---------- */
+  var HIRING = "Company Hiring / Interview";
+  // Country dial codes (UAE default). Add more as needed — {c: country, d: dial}.
+  var CCODES = [
+    { c: "UAE", d: "+971" }, { c: "Saudi Arabia", d: "+966" }, { c: "Egypt", d: "+20" },
+    { c: "Qatar", d: "+974" }, { c: "Kuwait", d: "+965" }, { c: "Bahrain", d: "+973" },
+    { c: "Oman", d: "+968" }, { c: "Jordan", d: "+962" }, { c: "Lebanon", d: "+961" },
+    { c: "United States", d: "+1" }, { c: "United Kingdom", d: "+44" }, { c: "Germany", d: "+49" },
+    { c: "France", d: "+33" }, { c: "India", d: "+91" }, { c: "Pakistan", d: "+92" },
+    { c: "Philippines", d: "+63" }, { c: "Turkey", d: "+90" }, { c: "Australia", d: "+61" },
+    { c: "Canada", d: "+1 " }, { c: "South Africa", d: "+27" }
+  ];
+
   function renderContact(root) {
     var services = (D.services || []).map(function (s) {
       return '<li><span class="s-icon">' + s.icon + '</span><div><h4>' + esc(s.title) + '</h4><p>' + esc(s.desc) + '</p></div></li>';
     }).join("");
-    var options = (D.services || []).map(function (s) {
-      return '<option value="' + esc(s.title) + '">' + esc(s.title) + '</option>';
+
+    var typeOptions =
+      '<option value="" disabled selected>Select…</option>' +
+      '<option value="' + HIRING + '">Company Hiring / Interview</option>' +
+      '<option value="Service Request">Service Request</option>' +
+      '<option value="Other">Other</option>';
+
+    var ccOptions = CCODES.map(function (x) {
+      return '<option value="' + esc(x.d.trim()) + '"' + (x.c === "UAE" ? ' selected' : '') +
+        '>' + esc(x.c + " (" + x.d.trim() + ")") + '</option>';
     }).join("");
 
     root.innerHTML =
       '<section><div class="container">' +
         '<div class="section-head"><span class="eyebrow">Get in touch</span>' +
           '<h2>Request a service or discuss a role</h2>' +
-          '<p class="lead">Tell me what you need. Your message opens in your email app, pre-filled and ready to send.</p>' +
+          '<p class="lead">Share a few details and your request comes straight to my inbox. I usually reply within a day.</p>' +
         '</div>' +
         '<div class="contact-layout">' +
           '<div>' +
@@ -466,39 +486,102 @@
             '</div>' +
           '</div>' +
           '<form id="contact-form" class="profile-card" novalidate>' +
-            '<div class="form-field"><label for="cf-name">Your name</label><input id="cf-name" name="name" required></div>' +
-            '<div class="form-field"><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" required></div>' +
-            '<div class="form-field"><label for="cf-type">Request type</label><select id="cf-type" name="type">' +
-              options + '<option value="Other">Other</option></select></div>' +
-            '<div class="form-field"><label for="cf-msg">Details</label><textarea id="cf-msg" name="message" placeholder="Describe the project, role, or question..." required></textarea></div>' +
+            '<div class="form-field"><label for="cf-name">Full name *</label>' +
+              '<input id="cf-name" autocomplete="name" required></div>' +
+            '<div class="form-field"><label for="cf-type">Request type *</label>' +
+              '<select id="cf-type" required>' + typeOptions + '</select></div>' +
+            '<div class="form-field" id="cf-company-wrap" style="display:none"><label for="cf-company">Company name *</label>' +
+              '<input id="cf-company" autocomplete="organization"></div>' +
+            '<div class="form-field"><label for="cf-email">Email *</label>' +
+              '<input id="cf-email" type="email" autocomplete="email" required></div>' +
+            '<div class="form-field"><label for="cf-phone">Phone *</label>' +
+              '<div class="form-row">' +
+                '<select id="cf-cc" class="cf-cc" aria-label="Country code">' + ccOptions + '</select>' +
+                '<input id="cf-phone" class="cf-phone" type="tel" inputmode="tel" placeholder="55 123 4567" autocomplete="tel">' +
+              '</div></div>' +
+            '<div class="form-field"><label for="cf-msg">Details *</label>' +
+              '<textarea id="cf-msg" placeholder="Tell me about the role, project, or how I can help..." required></textarea></div>' +
+            '<input type="text" id="cf-gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
             '<button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Send request →</button>' +
             '<p class="muted" id="cf-note" style="font-size:.82rem;margin:12px 0 0"></p>' +
           '</form>' +
         '</div>' +
       '</div></section>';
 
+    // Show the Company field only for hiring/interview requests.
+    var typeSel = el("cf-type");
+    typeSel.addEventListener("change", function () {
+      el("cf-company-wrap").style.display = (this.value === HIRING) ? "" : "none";
+    });
+
     var form = el("contact-form");
-    if (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = el("cf-name").value.trim();
-        var email = el("cf-email").value.trim();
-        var type = el("cf-type").value;
-        var msg = el("cf-msg").value.trim();
-        if (!name || !email || !msg) {
-          el("cf-note").textContent = "Please fill in your name, email and details.";
-          return;
-        }
-        var subject = "[Portfolio] " + type + " — " + name;
-        var body = "Name: " + name + "\nEmail: " + email + "\nRequest type: " + type +
-                   "\n\n" + msg + "\n";
-        var to = P.email || "";
-        window.location.href = "mailto:" + encodeURIComponent(to) +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(body);
-        el("cf-note").textContent = "Opening your email app… If nothing happens, email " + to + " directly.";
-      });
-    }
+    var endpoint = P.formEndpoint || "";
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var note = el("cf-note");
+      function v(id) { return (el(id).value || "").trim(); }
+      var name = v("cf-name"), type = el("cf-type").value, company = v("cf-company"),
+          email = v("cf-email"), cc = el("cf-cc").value, phone = v("cf-phone"), msg = v("cf-msg");
+
+      if (el("cf-gotcha").value) { return; }               // honeypot: silently drop bots
+      if (!name || !type || !email || !phone || !msg) {
+        note.style.color = ""; note.textContent = "Please fill in all required fields (*)."; return;
+      }
+      if (type === HIRING && !company) {
+        note.style.color = ""; note.textContent = "Please enter the company name."; return;
+      }
+
+      var payload = {
+        "Name": name,
+        "Request type": type,
+        "Email": email,
+        "Phone": cc + " " + phone,
+        "Details": msg,
+        "_subject": "[Portfolio] " + type + " — " + name
+      };
+      if (type === HIRING) payload["Company"] = company;
+
+      // No endpoint configured -> fall back to opening the email app.
+      if (!endpoint) {
+        var body = Object.keys(payload).filter(function (k) { return k[0] !== "_"; })
+          .map(function (k) { return k + ": " + payload[k]; }).join("\n");
+        window.location.href = "mailto:" + encodeURIComponent(P.email || "") +
+          "?subject=" + encodeURIComponent(payload._subject) + "&body=" + encodeURIComponent(body);
+        return;
+      }
+
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = "Sending…"; note.textContent = "";
+      var fd = new FormData();
+      Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); });
+
+      fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then(function (r) {
+          if (r.ok) {
+            form.innerHTML =
+              '<div class="form-success">' +
+                '<div style="font-size:2.4rem;line-height:1">✅</div>' +
+                '<h3 style="margin:.4em 0 .2em">Request sent</h3>' +
+                '<p class="muted" style="margin:0">Thanks, ' + esc(name) + '. Your request has been received — ' +
+                'I\'ll get back to you at ' + esc(email) + ' soon.</p>' +
+              '</div>';
+            return;
+          }
+          return r.json().then(function (d) {
+            note.style.color = "#d9534f";
+            note.textContent = (d && d.errors && d.errors.length)
+              ? d.errors.map(function (x) { return x.message; }).join(", ")
+              : "Something went wrong. Please email " + (P.email || "") + " directly.";
+          });
+        })
+        .catch(function () {
+          note.style.color = "#d9534f";
+          note.textContent = "Network error — please email " + (P.email || "") + " directly.";
+        })
+        .then(function () {
+          if (btn && form.contains(btn)) { btn.disabled = false; btn.textContent = "Send request →"; }
+        });
+    });
   }
 
   function notFound(kind, back) {

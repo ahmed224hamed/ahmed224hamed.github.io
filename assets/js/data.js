@@ -24,6 +24,10 @@ window.SITE_DATA = {
     phone:     "+971 55 664 8117",
     linkedin:  "https://linkedin.com/in/ahmed224hamed",
 
+    // Contact form endpoint (Formspree). Submissions arrive at your email above
+    // AND in your Formspree dashboard. To change it, paste a new Formspree URL.
+    formEndpoint: "https://formspree.io/f/xpqvvadg",
+
     // Short intro shown on the home page hero.
     summary:   "FMVA- and FPAP-certified finance professional with 10+ years in a " +
                "regulated banking environment, trusted to manage high-value government " +
