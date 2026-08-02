@@ -94,9 +94,8 @@ window.SITE_DATA = {
              "model built from scratch with forecasting assumptions.",
       skills: ["3-Statement Modelling", "DCF Valuation", "Forecasting", "Scenario Analysis", "Excel"],
       verifyUrl: "http://credentials.corporatefinanceinstitute.com/1855e4b0-d863-4578-9811-b3b515c7d3f4#acc.mRjxBuh1",
-      // Certificate IMAGE — shows on the detail page. Save your FMVA image as:
-      //   assets/img/certs/fmva.jpg   (or .png — then change the extension here)
-      certificate: "assets/img/certs/fmva.jpg",
+      // Certificate PDF (embedded on the detail page).
+      certificatePdf: "assets/docs/fmva.pdf",
       image: ""
     },
     {
@@ -113,9 +112,8 @@ window.SITE_DATA = {
              "NASBA (CPE Sponsor) and Walbrook Learning Centre.",
       skills: ["Budgeting & Forecasting", "Variance Analysis", "Management Reporting", "Business Partnering"],
       verifyUrl: "http://credentials.corporatefinanceinstitute.com/d04ceb0f-743c-4349-bf8c-bd022be58f91#acc.HEkDtxoG",
-      // Certificate IMAGE — shows on the detail page. Save your FPAP image as:
-      //   assets/img/certs/fpap.jpg   (or .png — then change the extension here)
-      certificate: "assets/img/certs/fpap.jpg",
+      // Certificate PDF (embedded on the detail page).
+      certificatePdf: "assets/docs/fpap.pdf",
       image: ""
     },
     {
@@ -129,8 +127,8 @@ window.SITE_DATA = {
              "visualisation, with hands-on SQL, spreadsheets, and R. Adds a rigorous data " +
              "foundation to financial analysis work.",
       skills: ["Data Analysis", "SQL", "Data Cleaning", "Data Visualisation"],
-      verifyUrl: "https://www.coursera.org/",
-      // Certificate is a PDF (embedded on the detail page).
+      // No public verification link — the certificate PDF is the artifact.
+      verifyUrl: "",
       certificatePdf: "assets/docs/google-data-analytics.pdf",
       image: ""
     },
@@ -144,8 +142,8 @@ window.SITE_DATA = {
              "interactive dashboards, and turning raw data into clear reporting for " +
              "stakeholders. Directly applied to cash-flow and KPI dashboards.",
       skills: ["Power BI", "DAX", "Data Modelling", "Dashboards"],
-      verifyUrl: "https://www.udacity.com/",
-      // Certificate is a PDF (embedded on the detail page).
+      // No public verification link — the certificate PDF is the artifact.
+      verifyUrl: "",
       certificatePdf: "assets/docs/power-bi.pdf",
       image: ""
     }

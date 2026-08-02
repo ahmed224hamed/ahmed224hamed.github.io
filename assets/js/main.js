@@ -309,6 +309,12 @@
     // official (verifiable) link.
     var certDoc = esc(c.certificatePdf || c.verifyUrl || "#");
     var certDocLabel = c.certificatePdf ? "View certificate (PDF) ↗" : "Open the official certificate ↗";
+    // Separate online-verification link, shown only when it's a real, distinct URL.
+    var hasVerify = !!c.verifyUrl && esc(c.verifyUrl) !== certDoc;
+    var verifyBtn = hasVerify
+      ? '<div style="margin-top:10px"><a class="btn btn-outline" style="width:100%;justify-content:center" href="' +
+        esc(c.verifyUrl) + '" target="_blank" rel="noopener">Verify credential ↗</a></div>'
+      : '';
 
     root.innerHTML =
       '<section class="detail-hero"><div class="container">' +
@@ -332,6 +338,7 @@
             '</ul>' : '') +
           '<h4>Skills covered</h4>' + (tags(c.skills) || '<p class="muted">—</p>') +
           '<div style="margin-top:18px"><a class="btn btn-accent" style="width:100%;justify-content:center" href="' + certDoc + '" target="_blank" rel="noopener">' + (c.certificatePdf ? "View certificate (PDF) ↗" : "View official copy ↗") + '</a></div>' +
+          verifyBtn +
           '<div style="margin-top:10px"><a class="btn btn-outline" style="width:100%;justify-content:center" href="certificates.html">← All certificates</a></div>' +
         '</aside>' +
       '</div></section>';
