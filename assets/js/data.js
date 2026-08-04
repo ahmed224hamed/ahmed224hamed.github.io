@@ -190,6 +190,8 @@ window.SITE_DATA = {
                 preview); all are listed as "View (PDF)" buttons. Each is
                 { label: "Valuation output", file: "assets/docs/dcf-output.pdf" }.
      pdf      : OPTIONAL single report/model PDF -> a "View full model" button.
+     downloads: OPTIONAL non-PDF files (e.g. .pbix, .xlsx) shown as download
+                buttons. Each is { label: "Power BI file (.pbix)", file: "..." }.
      problem  : the challenge / context
      process  : how you approached it (can be an array for bullet points)
      solution : what you built / delivered
@@ -198,6 +200,35 @@ window.SITE_DATA = {
      To add another project later, copy a { ... } block and edit it.
      ----------------------------------------------------------------------- */
   projects: [
+    {
+      id: "business-valuation",
+      name: "Business Valuation — DCF, Comparables & Football Field",
+      category: "Financial Modeling · Valuation",
+      year: "",
+      summary: "A full valuation of a supermarket business triangulating DCF, comparable-company " +
+               "and precedent-transaction analysis into a single football-field range.",
+      tools: ["Excel", "DCF", "Comparable Company Analysis", "Precedent Transactions", "EV/EBITDA", "P/E"],
+      documents: [
+        { label: "Football field — valuation range summary", file: "assets/docs/bizval-football-field.pdf" },
+        { label: "DCF model", file: "assets/docs/bizval-dcf.pdf" },
+        { label: "Relative valuation — comparable companies", file: "assets/docs/bizval-relative.pdf" }
+      ],
+      problem:  "A supermarket business needed a defensible valuation. Any single method can " +
+                "mislead, so the goal was a triangulated value range built from both market-based " +
+                "and intrinsic approaches — not one number, but a well-supported range.",
+      process:  [
+        "Built a comparable-company analysis on 10 supermarket peers using EV/EBITDA and P/E (2022A & 2023F), applying median multiples to the target.",
+        "Ran a precedent-transaction analysis for a market-based cross-check.",
+        "Built a DCF with two terminal-value approaches — perpetuity growth and exit (terminal) multiple.",
+        "Consolidated every method into a football-field chart to visualise the valuation range."
+      ],
+      solution: "An integrated valuation model that triangulates market-based (comparables, " +
+                "precedents) and intrinsic (DCF) approaches, presented as a football-field chart " +
+                "so a reader sees the full value range and where the methods agree.",
+      result:   "Implied value ranged from ~US$4.25 to ~US$13.48 per share across methods, " +
+                "converging on an average of ~US$8.77/share. Peer supermarkets traded at a median " +
+                "of ~6.8x EV/EBITDA and ~15.4x P/E, anchoring the market-based view."
+    },
     {
       id: "dcf-valuation-model",
       name: "DCF Valuation Model",
@@ -258,9 +289,37 @@ window.SITE_DATA = {
       result:   "Cut manual report-building time dramatically, improved data accuracy and " +
                 "consistency, and shifted the focus from compiling numbers to explaining the " +
                 "variances and drivers behind them."
+    },
+    {
+      id: "petshop-dashboard",
+      name: "Pet Shop Sales Dashboard (Power BI)",
+      category: "Power BI · Dashboard",
+      year: "",
+      summary: "A Power BI dashboard comparing dog- vs cat-product performance to decide where a " +
+               "pet shop should focus its sales effort.",
+      tools: ["Power BI", "DAX", "Data Modelling"],
+      // Add a dashboard screenshot here later (save it in assets/img/projects/):
+      images: [
+        { src: "assets/img/projects/petshop-1.png", caption: "Dog vs cat product performance overview" }
+      ],
+      // The Power BI file (.pbix) is offered as a download (opens in Power BI Desktop).
+      downloads: [
+        { label: "Power BI file (.pbix)", file: "assets/docs/petshop-dashboard.pbix" }
+      ],
+      problem:  "A pet shop wanted to know where to concentrate its sales effort — dog products " +
+                "or cat products — but had no simple, visual view of which category was driving " +
+                "revenue.",
+      process:  [
+        "Modelled the sales data in Power BI and defined the key measures with DAX.",
+        "Built a clear dog-vs-cat comparison across revenue and volume.",
+        "Designed an interactive dashboard so the answer is visible at a glance."
+      ],
+      solution: "A simple, interactive Power BI dashboard that compares dog and cat product " +
+                "performance and highlights the higher-value category to prioritise.",
+      result:   "A quick, visual answer to 'where should we focus?' — a hands-on Power BI " +
+                "practice project demonstrating data modelling, DAX and dashboard design."
     }
-    // ↑ Add your next project as a new { ... } block above this line
-    //   (e.g. a 3-Statement Model or an FP&A Budget-vs-Actual dashboard).
+    // ↑ Add your next project as a new { ... } block above this line.
   ],
 
   /* -----------------------------------------------------------------------

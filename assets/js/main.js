@@ -471,6 +471,13 @@
         '<a class="btn btn-primary" href="' + esc(p.pdf) + '" target="_blank" rel="noopener">View full model ↗</a>' +
       '</div>';
     }
+    if (p.downloads && p.downloads.length) {
+      media += '<div class="doc-list">' + p.downloads.map(function (dl) {
+        return '<a class="doc-row" href="' + esc(dl.file) + '" download>' +
+          '<span class="doc-icon">⬇️</span><span class="doc-row-label">' + esc(dl.label) + '</span>' +
+          '<span class="doc-row-cta">Download</span></a>';
+      }).join("") + '</div>';
+    }
 
     root.innerHTML =
       '<section class="detail-hero"><div class="container">' +
