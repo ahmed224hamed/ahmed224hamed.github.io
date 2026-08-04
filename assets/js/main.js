@@ -494,24 +494,37 @@
               '<input id="cf-company" autocomplete="organization"></div>' +
             '<div class="form-field"><label for="cf-email">Email *</label>' +
               '<input id="cf-email" type="email" autocomplete="email" required></div>' +
-            '<div class="form-field"><label for="cf-phone">Phone *</label>' +
+            '<div class="form-field"><label for="cf-phone" id="cf-phone-label">Phone *</label>' +
               '<div class="form-row">' +
                 '<select id="cf-cc" class="cf-cc" aria-label="Country code">' + ccOptions + '</select>' +
                 '<input id="cf-phone" class="cf-phone" type="tel" inputmode="tel" placeholder="55 123 4567" autocomplete="tel">' +
               '</div></div>' +
-            '<div class="form-field"><label for="cf-msg">Details *</label>' +
+            '<div class="form-field"><label for="cf-msg" id="cf-msg-label">Details *</label>' +
               '<textarea id="cf-msg" placeholder="Tell me about the role, project, or how I can help..." required></textarea></div>' +
+            '<div class="form-field" id="cf-jd-wrap" style="display:none"><label for="cf-jd">Job description — attach a file (optional)</label>' +
+              '<input id="cf-jd" type="file" accept=".pdf,.doc,.docx,.txt,.rtf,image/*"></div>' +
+            '<label class="check-field" id="cf-jd-check-wrap" style="display:none">' +
+              '<input type="checkbox" id="cf-jd-confirm"><span>I have attached the job description above, or written it in the details.</span>' +
+            '</label>' +
             '<input type="text" id="cf-gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-            '<button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Send request →</button>' +
+            '<button class="btn btn-primary" id="cf-submit" type="submit" style="width:100%;justify-content:center">Send request →</button>' +
             '<p class="muted" id="cf-note" style="font-size:.82rem;margin:12px 0 0"></p>' +
           '</form>' +
         '</div>' +
       '</div></section>';
 
-    // Show the Company field only for hiring/interview requests.
+    // Hiring/interview requests reveal Company + Job Description + a confirm box,
+    // make phone optional, and relabel the submit button.
     var typeSel = el("cf-type");
     typeSel.addEventListener("change", function () {
-      el("cf-company-wrap").style.display = (this.value === HIRING) ? "" : "none";
+      var hiring = this.value === HIRING;
+      el("cf-company-wrap").style.display = hiring ? "" : "none";
+      el("cf-jd-wrap").style.display = hiring ? "" : "none";
+      el("cf-jd-check-wrap").style.display = hiring ? "" : "none";
+      el("cf-phone-label").textContent = hiring ? "Phone (optional)" : "Phone *";
+      el("cf-msg-label").textContent = hiring ? "Details (role, seniority, notes)" : "Details *";
+      el("cf-submit").textContent = hiring ? "Request updated CV →" : "Send request →";
+      if (!hiring) el("cf-jd-confirm").checked = false;
     });
 
     var form = el("contact-form");
@@ -523,23 +536,33 @@
       var name = v("cf-name"), type = el("cf-type").value, company = v("cf-company"),
           email = v("cf-email"), cc = el("cf-cc").value, phone = v("cf-phone"), msg = v("cf-msg");
 
+      var hiring = type === HIRING;
       if (el("cf-gotcha").value) { return; }               // honeypot: silently drop bots
-      if (!name || !type || !email || !phone || !msg) {
+      // phone is required for service requests, optional for hiring
+      if (!name || !type || !email || !msg || (!hiring && !phone)) {
         note.style.color = ""; note.textContent = "Please fill in all required fields (*)."; return;
       }
-      if (type === HIRING && !company) {
+      if (hiring && !company) {
         note.style.color = ""; note.textContent = "Please enter the company name."; return;
+      }
+      if (hiring && !el("cf-jd-confirm").checked) {
+        note.style.color = "";
+        note.textContent = "Please confirm you've attached or written the job description.";
+        return;
       }
 
       var payload = {
         "Name": name,
         "Request type": type,
         "Email": email,
-        "Phone": cc + " " + phone,
+        "Phone": phone ? (cc + " " + phone) : "(not provided)",
         "Details": msg,
         "_subject": "[Portfolio] " + type + " — " + name
       };
-      if (type === HIRING) payload["Company"] = company;
+      if (hiring) {
+        payload["Company"] = company;
+        payload["Job description provided"] = "Yes";
+      }
 
       // No endpoint configured -> fall back to opening the email app.
       if (!endpoint) {
@@ -554,16 +577,23 @@
       btn.disabled = true; btn.textContent = "Sending…"; note.textContent = "";
       var fd = new FormData();
       Object.keys(payload).forEach(function (k) { fd.append(k, payload[k]); });
+      // Attach the uploaded job description, if any (hiring requests).
+      var jd = el("cf-jd");
+      if (hiring && jd && jd.files && jd.files[0]) { fd.append("Job Description", jd.files[0]); }
 
       fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
         .then(function (r) {
           if (r.ok) {
+            var okMsg = hiring
+              ? "Thanks, " + esc(name) + ". I've received your request and the job description — " +
+                "I'll send a tailored CV to " + esc(email) + " shortly."
+              : "Thanks, " + esc(name) + ". Your request has been received — " +
+                "I'll get back to you at " + esc(email) + " soon.";
             form.innerHTML =
               '<div class="form-success">' +
                 '<div style="font-size:2.4rem;line-height:1">✅</div>' +
                 '<h3 style="margin:.4em 0 .2em">Request sent</h3>' +
-                '<p class="muted" style="margin:0">Thanks, ' + esc(name) + '. Your request has been received — ' +
-                'I\'ll get back to you at ' + esc(email) + ' soon.</p>' +
+                '<p class="muted" style="margin:0">' + okMsg + '</p>' +
               '</div>';
             return;
           }
@@ -579,7 +609,7 @@
           note.textContent = "Network error — please email " + (P.email || "") + " directly.";
         })
         .then(function () {
-          if (btn && form.contains(btn)) { btn.disabled = false; btn.textContent = "Send request →"; }
+          if (btn && form.contains(btn)) { btn.disabled = false; btn.textContent = hiring ? "Request updated CV →" : "Send request →"; }
         });
     });
   }
