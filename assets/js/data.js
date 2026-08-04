@@ -29,12 +29,10 @@ window.SITE_DATA = {
     formEndpoint: "https://formspree.io/f/xpqvvadg",
 
     // Short intro shown on the home page hero.
-    summary:   "FMVA- and FPAP-certified finance professional with 10+ years in a " +
-               "regulated banking environment, trusted to manage high-value government " +
-               "and institutional accounts at one of the UAE's leading banks. I turn " +
-               "complex financial data into decisions leadership can act on — building the " +
-               "models, dashboards, and reporting that bring clarity to cash, budgets, and " +
-               "performance across banking, corporate finance, and treasury.",
+    summary:   "I turn complex financial data into decisions leadership can act on — " +
+               "across FP&A, cash management, and reporting.",
+    // A second, supporting line shown under the summary (kept short for a calm hero).
+    summarySub: "FMVA- & FPAP-certified, with 10+ years at one of the UAE's leading banks.",
 
     // Small stats shown under the hero. Edit or remove any.
     stats: [

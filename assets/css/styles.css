@@ -215,8 +215,23 @@ p  { margin: 0 0 1em; }
   align-items: center;
   padding: 80px 0 64px;
 }
-.hero p.lead { max-width: 44ch; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero p.lead {
+  max-width: 32ch;
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--navy-700);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+}
+.hero-sub {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .hero-stats { display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
 .hero-stats .stat strong { display: block; font-size: 2rem; color: var(--navy-900); font-weight: 400; letter-spacing: -0.02em; }
 .hero-stats .stat span { font-size: .85rem; color: var(--muted); }
@@ -519,9 +534,9 @@ p  { margin: 0 0 1em; }
   }
 }
 
-/* Phone — single column, tighter spacing, compact header */
+/* Phone — single column, comfortable margins, compact header */
 @media (max-width: 620px) {
-  .container { padding: 0 16px; }
+  .container { padding: 0 22px; }          /* breathing room from the edges */
   section { padding: 44px 0; }
   .grid-3 { grid-template-columns: 1fr; }
   .grid { gap: 16px; }
@@ -534,21 +549,24 @@ p  { margin: 0 0 1em; }
   .brand .mark { width: 36px; height: 36px; }
   .nav-actions .btn-accent { display: none; }   /* use the menu's Contact link */
 
-  /* readability: slightly larger body, gentler tracking, left-aligned text */
-  body { font-size: 15.5px; line-height: 1.62; }
-  h1 { font-size: 2rem; letter-spacing: -0.02em; }
+  /* readability: airier body, gentler tracking, left-aligned text */
+  body { font-size: 15.5px; line-height: 1.65; }
+  h1 { font-size: 2.15rem; letter-spacing: -0.02em; line-height: 1.08; }
   h2 { font-size: 1.5rem; letter-spacing: -0.015em; }
   h3 { font-size: 1.2rem; }
-  .lead { font-size: 1.06rem; line-height: 1.55; }
+  .lead { font-size: 1.06rem; line-height: 1.6; }
   .section-head { margin-bottom: 24px; }
   /* centred blocks read easier left-aligned on a narrow screen */
   .section-head.center, .section-head.center * { text-align: left; }
   .section-head.center { margin-left: 0; margin-right: 0; }
-  .hero p.lead { max-width: none; }
-  .nav-card .muted, .card .card-body p { line-height: 1.55; }
+  .nav-card .muted, .card .card-body p { line-height: 1.6; }
 
-  .hero-grid { padding: 30px 0 8px; gap: 24px; }
-  .hero-cta { gap: 10px; }
+  /* calmer, more spacious hero for a strong first impression */
+  .hero-grid { padding: 30px 0 10px; gap: 22px; }
+  .hero p.lead { max-width: none; font-size: 1.28rem; line-height: 1.42; margin-bottom: 12px; }
+  .hero-sub { max-width: none; font-size: 1rem; }
+  .hero-stats { gap: 16px 28px; }
+  .hero-cta { gap: 12px; margin-top: 26px; }
   .hero-cta .btn { flex: 1 1 100%; justify-content: center; }   /* full-width, easy tap */
   .hero-stats { gap: 18px 26px; margin-top: 26px; }
   .hero-stats .stat strong { font-size: 1.5rem; }

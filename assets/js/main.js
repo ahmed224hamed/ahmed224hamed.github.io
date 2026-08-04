@@ -183,6 +183,7 @@
           '<span class="eyebrow">' + esc(P.tagline || "") + '</span>' +
           '<h1>' + esc(P.name || "") + '</h1>' +
           '<p class="lead">' + esc(P.summary || "") + '</p>' +
+          (P.summarySub ? '<p class="hero-sub">' + esc(P.summarySub) + '</p>' : '') +
           '<div class="hero-cta">' +
             '<a class="btn btn-primary" href="projects.html">View Projects</a>' +
             '<a class="btn btn-outline" href="certificates.html">Certificates</a>' +
