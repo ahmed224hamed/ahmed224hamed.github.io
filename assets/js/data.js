@@ -318,33 +318,34 @@ window.SITE_DATA = {
                 "which projects need attention."
     },
     {
-      id: "petshop-dashboard",
-      name: "Pet Shop Sales Dashboard (Power BI)",
-      category: "Power BI · Dashboard",
+      id: "waggle-dashboard",
+      name: "Waggle — Pet Activity Analytics Dashboard (Power BI)",
+      category: "Power BI · Analytics",
       year: "",
-      summary: "A Power BI dashboard comparing dog- vs cat-product performance to decide where a " +
-               "pet shop should focus its sales effort.",
-      tools: ["Power BI", "DAX", "Data Modelling"],
-      // Add a dashboard screenshot here later (save it in assets/img/projects/):
+      summary: "A 3-page executive Power BI report for a smart-pet-collar company, analysing pet " +
+               "activity, owner ratings and recommendations across US states.",
+      tools: ["Power BI", "DAX", "Data Modelling", "Data Visualisation"],
       images: [
-        { src: "assets/img/projects/petshop-1.png", caption: "Dog vs cat product performance overview" }
+        { src: "assets/img/projects/waggle-1-home.png", caption: "Home — dogs vs cats & average daily-steps trend" },
+        { src: "assets/img/projects/waggle-2-pets.png", caption: "Pets — state-level activity, house-size analysis & US map" },
+        { src: "assets/img/projects/waggle-3-families.png", caption: "Families — owner ratings & recommendation split" }
       ],
-      // The Power BI file (.pbix) is offered as a download (opens in Power BI Desktop).
       downloads: [
         { label: "Power BI file (.pbix)", file: "assets/docs/petshop-dashboard.pbix" }
       ],
-      problem:  "A pet shop wanted to know where to concentrate its sales effort — dog products " +
-                "or cat products — but had no simple, visual view of which category was driving " +
-                "revenue.",
+      problem:  "Waggle — a smart pet-collar company — needed a clear, data-driven view of how pets " +
+                "use their devices: activity levels, differences between dogs and cats, geographic " +
+                "patterns, and how satisfied owners are, to guide product and marketing decisions.",
       process:  [
-        "Modelled the sales data in Power BI and defined the key measures with DAX.",
-        "Built a clear dog-vs-cat comparison across revenue and volume.",
-        "Designed an interactive dashboard so the answer is visible at a glance."
+        "Modelled the pet-activity dataset (daily steps, ratings, demographics) and built the measures in DAX.",
+        "Designed a 3-page report — an executive Home overview, a Pets detail page (state activity, house-size analysis, US map), and a Families page (ratings & recommendations).",
+        "Added interactive slicers (city, state, date, gender, rating, household size) for self-service exploration."
       ],
-      solution: "A simple, interactive Power BI dashboard that compares dog and cat product " +
-                "performance and highlights the higher-value category to prioritise.",
-      result:   "A quick, visual answer to 'where should we focus?' — a hands-on Power BI " +
-                "practice project demonstrating data modelling, DAX and dashboard design."
+      solution: "An interactive, executive-ready Power BI report with page navigation and slicers, " +
+                "covering activity trends, geographic breakdowns and owner sentiment in one place.",
+      result:   "Surfaced clear signals: average daily steps rose from ~8K (2018) to ~15K (2020), " +
+                "dogs out-rated cats (4.69 average), and 86.9% of owners would recommend Waggle — a " +
+                "solid evidence base for product and marketing focus."
     }
     // ↑ Add your next project as a new { ... } block above this line.
   ],
