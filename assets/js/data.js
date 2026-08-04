@@ -17,8 +17,8 @@ window.SITE_DATA = {
   profile: {
     name:      "Ahmed Mohamed Hamed",
     initials:  "AH",                       // shown in the logo mark / avatar
-    title:     "Financial & Operational Analyst",
-    tagline:   "FMVA & FPAP Certified Finance Professional",
+    title:     "Financial Analyst · FP&A & Modeling",
+    tagline:   "FMVA & FPAP Certified · Financial Modeling · FP&A · Power BI",
     location:  "Dubai, UAE",
     email:     "ahmed224hamed@gmail.com",  // used by the contact form & links
     phone:     "+971 55 664 8117",
@@ -29,10 +29,10 @@ window.SITE_DATA = {
     formEndpoint: "https://formspree.io/f/xpqvvadg",
 
     // Short intro shown on the home page hero.
-    summary:   "I turn complex financial data into decisions leadership can act on — " +
-               "across FP&A, cash management, and reporting.",
+    summary:   "I build financial models, forecasts, and dashboards that turn complex " +
+               "data into decisions leadership can act on.",
     // A second, supporting line shown under the summary (kept short for a calm hero).
-    summarySub: "FMVA- & FPAP-certified, with 10+ years at one of the UAE's leading banks.",
+    summarySub: "FMVA- & FPAP-certified Financial Analyst with 10+ years at one of the UAE's leading banks.",
 
     // Small stats shown under the hero. Edit or remove any.
     stats: [
@@ -59,6 +59,26 @@ window.SITE_DATA = {
         items: ["Financial & Management Reporting", "Reconciliations", "AML/KYC", "CBUAE Compliance"] },
       { title: "Data & Automation",
         items: ["Power BI", "SQL", "Power Query / Power Pivot / VBA", "Dashboard Development"] }
+    ],
+
+    // Work experience shown on the home page (most recent first).
+    experience: [
+      {
+        company: "Commercial Bank of Dubai (CBD)",
+        location: "Dubai, UAE",
+        span: "Jan 2016 – Present",
+        roles: [
+          { title: "Government Accounts & Financial Operations Analyst", span: "2023 – Present",
+            desc: "Manage daily financial operations for high-value government and institutional " +
+                  "accounts — cash-position monitoring, reconciliations, reporting and CBUAE compliance." },
+          { title: "Bank Teller & Branch Operations Team Leader", span: "2018 – 2023",
+            desc: "Led cash operations, vault governance and daily balancing in a high-volume " +
+                  "government/airport branch, with strong AML controls and reporting accuracy." },
+          { title: "Corporate Customer Support Team Leader", span: "2016 – 2018",
+            desc: "Supported corporate banking onboarding, account servicing and client relationship " +
+                  "management while ensuring regulatory compliance." }
+        ]
+      }
     ]
   },
 
@@ -166,14 +186,48 @@ window.SITE_DATA = {
                 { src: "assets/img/projects/your-file.png", caption: "..." }.
                 Save the image files in  assets/img/projects/  then list them here.
                 Clicking an image opens it full-screen.
-     pdf      : OPTIONAL path to a full report/model PDF, shown as a
-                "View full model" button, e.g. "assets/docs/fpa-model.pdf".
+     documents: OPTIONAL list of PDFs. The first is EMBEDDED (shown like a
+                preview); all are listed as "View (PDF)" buttons. Each is
+                { label: "Valuation output", file: "assets/docs/dcf-output.pdf" }.
+     pdf      : OPTIONAL single report/model PDF -> a "View full model" button.
      problem  : the challenge / context
      process  : how you approached it (can be an array for bullet points)
      solution : what you built / delivered
      result   : the outcome / impact
+
+     To add another project later, copy a { ... } block and edit it.
      ----------------------------------------------------------------------- */
   projects: [
+    {
+      id: "dcf-valuation-model",
+      name: "DCF Valuation Model",
+      category: "Financial Modeling · Valuation",
+      year: "",
+      summary: "A driver-based discounted-cash-flow model valuing a company from operating " +
+               "assumptions to intrinsic share price, with scenario switching and sensitivity analysis.",
+      tools: ["Excel", "DCF", "WACC", "Scenario Analysis", "Sensitivity Analysis"],
+      // Output is embedded first (the money slide); model & inputs are viewable too.
+      documents: [
+        { label: "Valuation output & sensitivity dashboard", file: "assets/docs/dcf-output.pdf" },
+        { label: "The model — forecast & DCF calculations", file: "assets/docs/dcf-model.pdf" },
+        { label: "Input assumptions & scenario drivers", file: "assets/docs/dcf-input.pdf" }
+      ],
+      problem:  "A company needed an intrinsic valuation independent of market sentiment — and a " +
+                "clear view of how sensitive that value is to the assumptions behind it. With the " +
+                "stock trading at US$2.23, the question was whether it was under- or over-valued.",
+      process:  [
+        "Built a 5-year forecast (2023F–2027F) driven by sales-volume growth, pricing, CapEx, inflation and working-capital days (AR 45 / Inventory 25 / AP 40).",
+        "Derived unlevered free cash flow and discounted it at a WACC of 9.7%.",
+        "Estimated terminal value using the perpetuity-growth (Gordon) method at 2.0% terminal growth.",
+        "Added a one-click Best / Base / Worst scenario switch and WACC × terminal-growth sensitivity tables."
+      ],
+      solution: "An integrated, driver-based DCF that flows from assumptions to enterprise value, " +
+                "equity value, and value-per-share — with a scenario switch and live sensitivity " +
+                "grids so decision-makers can see the value range, not just a single number.",
+      result:   "Base-case intrinsic value of ~US$3.21/share versus a US$2.23 market price — about " +
+                "44% implied upside — across a range of US$2.44 (worst) to US$4.65 (best). The " +
+                "sensitivity dashboard maps value across WACC (7.7%–11.7%) and terminal growth (1%–3%)."
+    },
     {
       id: "fpa-monthly-model",
       name: "FP&A Monthly Analysis & Reporting Model",
@@ -204,39 +258,9 @@ window.SITE_DATA = {
       result:   "Cut manual report-building time dramatically, improved data accuracy and " +
                 "consistency, and shifted the focus from compiling numbers to explaining the " +
                 "variances and drivers behind them."
-    },
-    {
-      id: "project-two",
-      name: "Project Title Two",
-      category: "Dashboard",
-      year: "",
-      summary: "Short one-line description of what this project delivered.",
-      tools: ["Power BI", "DAX"],
-      problem:  "Describe the business problem or question here.",
-      process:  [
-        "Step 1 — data sources and framing.",
-        "Step 2 — build.",
-        "Step 3 — validation."
-      ],
-      solution: "Describe what you delivered.",
-      result:   "Describe the measurable outcome."
-    },
-    {
-      id: "project-three",
-      name: "Project Title Three",
-      category: "Automation",
-      year: "",
-      summary: "Short one-line description of what this project delivered.",
-      tools: ["Excel", "VBA", "Power Query"],
-      problem:  "Describe the business problem or question here.",
-      process:  [
-        "Step 1 — data sources and framing.",
-        "Step 2 — build.",
-        "Step 3 — validation."
-      ],
-      solution: "Describe what you delivered.",
-      result:   "Describe the measurable outcome."
     }
+    // ↑ Add your next project as a new { ... } block above this line
+    //   (e.g. a 3-Statement Model or an FP&A Budget-vs-Actual dashboard).
   ],
 
   /* -----------------------------------------------------------------------

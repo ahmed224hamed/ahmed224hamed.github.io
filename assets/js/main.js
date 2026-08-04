@@ -176,6 +176,24 @@
       return '<div class="nav-card reveal">' +
         '<h3>' + esc(c.title) + '</h3>' + tags(c.items) + '</div>';
     }).join("");
+    var exp = (P.experience || []).map(function (e) {
+      var roles = (e.roles || []).map(function (r) {
+        return '<div class="exp-role">' +
+          '<div class="exp-role-head"><h4>' + esc(r.title) + '</h4>' +
+            '<span class="exp-span">' + esc(r.span) + '</span></div>' +
+          '<p class="muted" style="margin:0">' + esc(r.desc) + '</p>' +
+        '</div>';
+      }).join("");
+      return '<div class="exp-company reveal">' +
+        '<div class="exp-company-head"><h3 style="margin:0">' + esc(e.company) + '</h3>' +
+          '<span class="muted">' + esc(e.location) + ' · ' + esc(e.span) + '</span></div>' +
+        roles + '</div>';
+    }).join("");
+    var certStrip = (D.certificates || []).map(function (c) {
+      return '<a class="cert-chip reveal" href="certificate.html#' + encodeURIComponent(c.id) + '">' +
+        '<span class="cert-chip-name">' + esc(c.name) + '</span>' +
+        '<span class="cert-chip-issuer">' + esc(c.issuer) + '</span></a>';
+    }).join("");
 
     root.innerHTML =
       '<section class="hero"><div class="container hero-grid">' +
@@ -217,7 +235,27 @@
           '<h2>What I bring to a finance team</h2>' +
         '</div>' +
         '<div class="grid grid-2">' + comps + '</div>' +
-      '</div></section>';
+      '</div></section>' +
+
+      (exp ?
+      '<section style="padding-top:0"><div class="container">' +
+        '<div class="section-head">' +
+          '<span class="eyebrow">Experience</span>' +
+          '<h2>10+ years in a regulated banking environment</h2>' +
+          '<p class="lead">Real business exposure — high-value government &amp; institutional accounts at one of the UAE\'s leading banks.</p>' +
+        '</div>' +
+        '<div class="exp-list">' + exp + '</div>' +
+      '</div></section>' : '') +
+
+      (certStrip ?
+      '<section style="padding-top:0"><div class="container">' +
+        '<div class="section-head">' +
+          '<span class="eyebrow">Certifications</span>' +
+          '<h2>Verified credentials</h2>' +
+        '</div>' +
+        '<div class="cert-strip">' + certStrip + '</div>' +
+        '<div style="margin-top:20px"><a class="btn btn-outline" href="certificates.html">View all certificates →</a></div>' +
+      '</div></section>' : '');
 
     function card3(icon, title, desc, href) {
       return '<a class="nav-card reveal" href="' + href + '">' +
@@ -397,7 +435,7 @@
       return '<div class="case-block ' + cls + '"><div class="label">' + icon + " " + label + "</div>" + body + "</div>";
     }
 
-    // Media (photos + optional PDF) shown ABOVE the write-up.
+    // Media (photos + embedded PDFs + document list) shown ABOVE the write-up.
     var media = "";
     if (p.images && p.images.length) {
       media += '<div class="gallery">' + p.images.map(function (im) {
@@ -408,6 +446,22 @@
           '</a>' +
           (im.caption ? '<figcaption>' + esc(im.caption) + '</figcaption>' : '') +
           '</figure>';
+      }).join("") + '</div>';
+    }
+    // Embed the first document as a preview, then list all documents as buttons.
+    if (p.documents && p.documents.length) {
+      var d0 = p.documents[0];
+      media += '<div class="cert-frame">' +
+        '<div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;' + esc(d0.label || p.name) + '</div>' +
+        '<object class="cert-pdf" data="' + esc(d0.file) + '#toolbar=0&navpanes=0&scrollbar=0&view=FitH" type="application/pdf">' +
+          '<div class="pdf-fallback"><div style="font-size:2rem;margin-bottom:8px">📄</div>' +
+            '<p style="margin:0 0 14px">Preview unavailable here — open the file below.</p>' +
+            '<a class="btn btn-primary" href="' + esc(d0.file) + '" target="_blank" rel="noopener">Open ' + esc(d0.label || "PDF") + ' ↗</a>' +
+          '</div></object></div>';
+      media += '<div class="doc-list">' + p.documents.map(function (dc) {
+        return '<a class="doc-row" href="' + esc(dc.file) + '" target="_blank" rel="noopener">' +
+          '<span class="doc-icon">📄</span><span class="doc-row-label">' + esc(dc.label) + '</span>' +
+          '<span class="doc-row-cta">View ↗</span></a>';
       }).join("") + '</div>';
     }
     if (p.pdf) {

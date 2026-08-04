@@ -442,6 +442,45 @@ p  { margin: 0 0 1em; }
 .doc-preview .doc-meta h4 { margin: 0 0 2px; }
 .doc-preview .doc-meta p { margin: 0; color: var(--muted); font-size: .9rem; }
 
+/* multi-document list (project PDFs) */
+.doc-list { display: grid; gap: 10px; margin: 0 0 12px; }
+.doc-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: var(--shadow-sm); transition: border-color .15s, transform .15s;
+}
+.doc-row:hover { border-color: var(--accent); transform: translateY(-1px); }
+.doc-row .doc-icon { font-size: 1.2rem; }
+.doc-row-label { flex: 1; min-width: 0; font-weight: 500; }
+.doc-row-cta { color: var(--accent); font-weight: 500; font-size: .9rem; }
+
+/* ---------- Experience ---------- */
+.exp-list { display: grid; gap: 20px; }
+.exp-company {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm);
+}
+.exp-company-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.exp-role { padding: 16px 0; border-top: 1px solid var(--border); }
+.exp-role:first-of-type { border-top: none; }
+.exp-role-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.exp-role-head h4 { margin: 0; font-weight: 500; color: var(--navy-900); }
+.exp-span { font-size: .82rem; color: var(--accent); font-weight: 500; white-space: nowrap; }
+
+/* ---------- Certifications strip ---------- */
+.cert-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cert-chip {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); box-shadow: var(--shadow-sm); transition: border-color .15s, transform .15s;
+}
+.cert-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cert-chip-name { font-weight: 500; color: var(--navy-900); }
+.cert-chip-issuer { font-size: .85rem; color: var(--muted); }
+
 /* lightbox */
 .lightbox {
   position: fixed; inset: 0; z-index: 200; display: none;
@@ -576,6 +615,8 @@ p  { margin: 0 0 1em; }
   .card .card-top, .card .card-body { padding: 18px; }
   .nav-card { padding: 22px; }
 
+  .cert-strip { grid-template-columns: 1fr; }
+  .exp-company { padding: 20px; }
   .gallery { grid-template-columns: 1fr; }
   .cert-frame .cert-img { max-height: 420px; padding: 12px; }
   .cert-frame iframe:not(.cert-pdf) { height: 420px; }
