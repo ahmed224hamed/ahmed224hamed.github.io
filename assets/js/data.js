@@ -260,35 +260,62 @@ window.SITE_DATA = {
                 "sensitivity dashboard maps value across WACC (7.7%–11.7%) and terminal growth (1%–3%)."
     },
     {
-      id: "fpa-monthly-model",
-      name: "FP&A Monthly Analysis & Reporting Model",
-      category: "FP&A",
+      id: "fpa-forecasting-model",
+      name: "FP&A Budgeting & Forecasting Model (3-Statement)",
+      category: "FP&A · Forecasting",
       year: "",
-      summary: "An integrated monthly FP&A model turning raw actuals into budget-vs-actual variance analysis and a management reporting pack.",
-      tools: ["Advanced Excel", "Power Query", "Power Pivot", "Power BI"],
-      // Add screenshots of the model/dashboard here (save them in assets/img/projects/):
-      images: [
-        { src: "assets/img/projects/fpa-model-1.png", caption: "Executive summary & KPI overview" },
-        { src: "assets/img/projects/fpa-model-2.png", caption: "Budget vs actual variance analysis" },
-        { src: "assets/img/projects/fpa-model-3.png", caption: "Trend & forecast dashboard" }
+      summary: "An integrated quarterly budgeting & forecasting model linking the income statement, " +
+               "cash flow and balance sheet, with margin analysis and trend charts.",
+      tools: ["Advanced Excel", "3-Statement Modelling", "Forecasting", "Budgeting", "Margin Analysis"],
+      documents: [
+        { label: "Graphs — revenue, EBITDA & margin trends", file: "assets/docs/fpa-graphs.pdf" },
+        { label: "Totals — income statement, cash flow & balance sheet", file: "assets/docs/fpa-totals.pdf" },
+        { label: "The model", file: "assets/docs/fpa-model.pdf" }
       ],
-      pdf: "assets/docs/fpa-model.pdf",
-      problem:  "Monthly management reporting depended on manual spreadsheets — actuals, " +
-                "budget and prior-period data lived in separate files, so building the " +
-                "reporting pack was slow, error-prone, and left little time for actual analysis " +
-                "or explaining what was driving the numbers.",
+      problem:  "Leadership needed a forward-looking budget and forecast that ties the P&L, cash " +
+                "flow and balance sheet together — so the plan is internally consistent and the " +
+                "profitability and cash impact of the assumptions are visible, not guessed.",
       process:  [
-        "Consolidated actuals, budget and prior-year data into a single clean data model using Power Query.",
-        "Built the calculation layer (KPIs, variances, margins, ratios) with Power Pivot / DAX measures.",
-        "Designed budget-vs-actual and period-over-period variance views with driver breakdowns.",
-        "Packaged the outputs into a repeatable, refreshable management reporting pack."
+        "Built a quarterly forecast for 2024–2025 driven by revenue, COGS, SG&A and working-capital assumptions.",
+        "Linked a full 3-statement model — income statement flows into cash flow and the balance sheet.",
+        "Layered in tax (current and deferred) and a margin analysis (gross, EBITDA, net).",
+        "Visualised the output with trend charts for revenue, EBITDA and margins."
       ],
-      solution: "A refreshable FP&A model that ingests the month's data and automatically " +
-                "produces an executive summary, budget-vs-actual variance analysis, KPI trends, " +
-                "and a forecast view — with commentary-ready visuals for leadership.",
-      result:   "Cut manual report-building time dramatically, improved data accuracy and " +
-                "consistency, and shifted the focus from compiling numbers to explaining the " +
-                "variances and drivers behind them."
+      solution: "An integrated budgeting & forecasting model that produces a quarterly 3-statement " +
+                "forecast with margin analysis and charts — a single, internally-consistent view of " +
+                "where the business is heading and what it means for profit and cash.",
+      result:   "Projects revenue growth from ~US$13.8m (2024) to ~US$19.6m (2025) with EBITDA margin " +
+                "expanding from 62% to 67% and net margin from 45% to 48% — with the cash-flow and " +
+                "balance-sheet impact fully linked, not just a standalone P&L."
+    },
+    {
+      id: "construction-dashboard",
+      name: "Construction Project & Cost Analysis Dashboard",
+      category: "Dashboard · Cost Analysis",
+      year: "",
+      summary: "An Excel dashboard tracking a portfolio of construction projects — status, progress " +
+               "and budget variance — with a detailed cost breakdown by category.",
+      tools: ["Advanced Excel", "Dashboarding", "Cost Analysis", "Budget Variance"],
+      images: [
+        { src: "assets/img/projects/construction-1.png", caption: "Project portfolio & budget-variance overview" }
+      ],
+      downloads: [
+        { label: "Excel model (.xlsx)", file: "assets/docs/construction-dashboard.xlsx" }
+      ],
+      problem:  "A contractor needed one view of every construction project — which are active, " +
+                "delayed or complete, how far each has progressed, and whether they are over or under " +
+                "budget — plus a clear picture of where the money actually goes.",
+      process:  [
+        "Built a project register capturing status, progress %, and planned vs actual budget per project.",
+        "Rolled up portfolio KPIs — total / active / completed / delayed projects, average progress, planned vs actual budget and budget-variance %.",
+        "Structured a detailed cost breakdown by category (labour, materials, equipment, utilities, overheads) down to item, unit, quantity and unit cost."
+      ],
+      solution: "An interactive Excel dashboard giving both a portfolio-level KPI view and a " +
+                "drill-down cost analysis, so status, progress and budget variance are visible at a " +
+                "glance and cost concentration is easy to see.",
+      result:   "At-a-glance visibility of project status, progress and budget variance across the " +
+                "portfolio, with cost broken down by category — supporting where to control spend and " +
+                "which projects need attention."
     },
     {
       id: "petshop-dashboard",
