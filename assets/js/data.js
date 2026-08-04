@@ -116,9 +116,8 @@ window.SITE_DATA = {
              "model built from scratch with forecasting assumptions.",
       skills: ["3-Statement Modelling", "DCF Valuation", "Forecasting", "Scenario Analysis", "Excel"],
       verifyUrl: "http://credentials.corporatefinanceinstitute.com/1855e4b0-d863-4578-9811-b3b515c7d3f4#acc.mRjxBuh1",
-      // Certificate PDF (embedded on the detail page).
       certificatePdf: "assets/docs/fmva.pdf",
-      image: ""
+      image: "assets/img/badges/fmva.png"    // official badge icon
     },
     {
       id: "fpap",
@@ -134,9 +133,8 @@ window.SITE_DATA = {
              "NASBA (CPE Sponsor) and Walbrook Learning Centre.",
       skills: ["Budgeting & Forecasting", "Variance Analysis", "Management Reporting", "Business Partnering"],
       verifyUrl: "http://credentials.corporatefinanceinstitute.com/d04ceb0f-743c-4349-bf8c-bd022be58f91#acc.HEkDtxoG",
-      // Certificate PDF (embedded on the detail page).
       certificatePdf: "assets/docs/fpap.pdf",
-      image: ""
+      image: "assets/img/badges/fpap.png"    // official badge icon
     },
     {
       id: "google-data-analytics",
@@ -151,7 +149,7 @@ window.SITE_DATA = {
       skills: ["Data Analysis", "SQL", "Data Cleaning", "Data Visualisation"],
       verifyUrl: "https://www.coursera.org/account/accomplishments/professional-cert/J1KUSKJXQ65V",
       certificatePdf: "assets/docs/google-data-analytics.pdf",
-      image: ""
+      image: "assets/img/badges/google-data-analytics.png"    // official badge icon
     },
     {
       id: "power-bi",

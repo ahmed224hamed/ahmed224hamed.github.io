@@ -190,9 +190,13 @@
         roles + '</div>';
     }).join("");
     var certStrip = (D.certificates || []).map(function (c) {
+      var badge = c.image
+        ? '<img class="cert-chip-badge" src="' + esc(c.image) + '" alt="" onerror="this.style.display=\'none\'">'
+        : '';
       return '<a class="cert-chip reveal" href="certificate.html#' + encodeURIComponent(c.id) + '">' +
-        '<span class="cert-chip-name">' + esc(c.name) + '</span>' +
-        '<span class="cert-chip-issuer">' + esc(c.issuer) + '</span></a>';
+        badge +
+        '<span class="cert-chip-text"><span class="cert-chip-name">' + esc(c.name) + '</span>' +
+        '<span class="cert-chip-issuer">' + esc(c.issuer) + '</span></span></a>';
     }).join("");
 
     root.innerHTML =
