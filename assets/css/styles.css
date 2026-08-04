@@ -213,7 +213,8 @@ p  { margin: 0 0 1em; }
   grid-template-columns: 1.15fr .85fr;
   gap: 48px;
   align-items: center;
-  padding: 80px 0 64px;
+  padding-top: 80px;        /* vertical only — keep the container's side padding */
+  padding-bottom: 64px;
 }
 .hero p.lead {
   max-width: 32ch;
@@ -514,7 +515,7 @@ p  { margin: 0 0 1em; }
 /* Small tablet / large phone — stack the main layouts, enable the menu */
 @media (max-width: 900px) {
   section { padding: 56px 0; }
-  .hero-grid { grid-template-columns: 1fr; gap: 32px; padding: 44px 0; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 44px; padding-bottom: 44px; }
   .grid-2 { grid-template-columns: 1fr; }
   .detail-layout { grid-template-columns: 1fr; }
   .detail-side { position: static; }
@@ -562,7 +563,7 @@ p  { margin: 0 0 1em; }
   .nav-card .muted, .card .card-body p { line-height: 1.6; }
 
   /* calmer, more spacious hero for a strong first impression */
-  .hero-grid { padding: 30px 0 10px; gap: 22px; }
+  .hero-grid { padding-top: 30px; padding-bottom: 10px; gap: 22px; }
   .hero p.lead { max-width: none; font-size: 1.28rem; line-height: 1.42; margin-bottom: 12px; }
   .hero-sub { max-width: none; font-size: 1rem; }
   .hero-stats { gap: 16px 28px; }
