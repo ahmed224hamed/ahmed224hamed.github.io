@@ -152,7 +152,7 @@ p  { margin: 0 0 1em; }
   background: color-mix(in srgb, var(--surface) 85%, transparent);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid transparent;
   transition: background .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 /* solidifies with a soft shadow once the page is scrolled */
@@ -599,12 +599,14 @@ p  { margin: 0 0 1em; }
     -webkit-backdrop-filter: none;
   }
   .site-header.scrolled { background: var(--surface); }
-  /* keep the header on one line */
-  .nav { height: 68px; }
-  .nav-links { inset: 68px 0 auto 0; }
+  /* taller, roomier header; name on a single comfortable line */
+  .nav { height: 76px; }
+  .nav-links { inset: 76px 0 auto 0; }
+  .brand { gap: 11px; min-width: 0; }
   .brand .brand-name small { display: none; }
-  .brand .brand-name { font-size: .98rem; }
-  .brand .mark { width: 38px; height: 38px; }
+  .brand .brand-name { font-size: clamp(.9rem, 3.4vw, 1.02rem); white-space: nowrap; }
+  .brand .mark { width: 40px; height: 40px; flex: 0 0 auto; }
+  .nav-actions { gap: 8px; }
   .nav-actions .btn-accent { display: none; }   /* use the menu's Contact link */
 
   /* readability: airier body, gentler tracking, left-aligned text */

@@ -37,7 +37,7 @@ window.SITE_DATA = {
     // Small stats shown under the hero. Edit or remove any.
     stats: [
       { value: "10+",  label: "Years experience" },
-      { value: "5",    label: "Certifications" },
+      { value: "4",    label: "Certifications" },
       { value: "CBD",  label: "Commercial Bank of Dubai" }
     ],
 

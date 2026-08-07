@@ -78,6 +78,11 @@
   function applyTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     try { localStorage.setItem("theme", t); } catch (e) {}
+    // Colour the mobile browser toolbar to match the header, so there's no
+    // visible line between the browser chrome and the page header.
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (!tc) { tc = document.createElement("meta"); tc.setAttribute("name", "theme-color"); document.head.appendChild(tc); }
+    tc.setAttribute("content", t === "dark" ? "#10223b" : "#ffffff");
   }
   (function initTheme() {
     var saved;
