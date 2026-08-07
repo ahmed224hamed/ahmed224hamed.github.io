@@ -12,3 +12,6 @@ node_modules/
 
 # Claude Code local config
 .claude/
+
+# Source photos (keep originals local; only profile.jpg is published)
+assets/img/My Photo/
