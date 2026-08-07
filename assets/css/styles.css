@@ -573,10 +573,21 @@ p  { margin: 0 0 1em; }
     position: fixed; inset: 70px 0 auto 0;
     flex-direction: column; align-items: stretch;
     background: var(--surface); border-bottom: 1px solid var(--border);
-    padding: 12px; gap: 4px; transform: translateY(-120%); transition: transform .25s ease;
+    padding: 12px; gap: 4px;
     box-shadow: var(--shadow);
+    /* Fully hidden & non-interactive when closed (no peeking/mis-taps). */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: transform .22s ease, opacity .18s ease, visibility .22s ease;
   }
-  .nav-links.open { transform: none; }
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
   .nav-links a { padding: 12px 16px; }
   .nav-toggle {
     display: grid; place-items: center; width: 40px; height: 40px;
