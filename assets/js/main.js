@@ -238,12 +238,15 @@
           '<div class="hero-cta">' +
             '<a class="btn btn-primary" href="projects.html">View Projects</a>' +
             '<a class="btn btn-outline" href="certificates.html">Certificates</a>' +
-            '<a class="btn btn-ghost" href="contact.html">Hire me →</a>' +
+            '<a class="btn btn-ghost" href="contact.html">Request my CV →</a>' +
           '</div>' +
           '<div class="hero-stats">' + stats + '</div>' +
         '</div>' +
         '<aside class="profile-card reveal">' +
-          '<div class="avatar">' + esc(P.initials || "") + '</div>' +
+          (P.photo
+            ? '<img class="avatar-photo" src="' + esc(P.photo) + '" alt="' + esc(P.name || "") + '" ' +
+              'onerror="this.outerHTML=\'<div class=&quot;avatar&quot;>' + esc(P.initials || "") + '</div>\'">'
+            : '<div class="avatar">' + esc(P.initials || "") + '</div>') +
           '<h3 style="margin:0">' + esc(P.title || "") + '</h3>' +
           '<p class="muted" style="margin:.2em 0 0">' + esc(P.location || "") + '</p>' +
           '<ul>' + facts + '</ul>' +

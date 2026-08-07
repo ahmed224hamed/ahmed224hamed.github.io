@@ -252,6 +252,11 @@ p  { margin: 0 0 1em; }
   padding: 28px;
   box-shadow: var(--shadow);
 }
+.profile-card .avatar-photo {
+  width: 96px; height: 96px; border-radius: 20px;
+  object-fit: cover; margin-bottom: 16px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
 .profile-card .avatar {
   width: 84px; height: 84px; border-radius: 20px;
   display: grid; place-items: center;

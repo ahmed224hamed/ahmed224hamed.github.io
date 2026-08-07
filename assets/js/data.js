@@ -17,6 +17,11 @@ window.SITE_DATA = {
   profile: {
     name:      "Ahmed Mohamed Hamed",
     initials:  "AH",                       // shown in the logo mark / avatar
+    // Professional photo shown on the profile card. Save your headshot as
+    //   assets/img/profile.jpg
+    // and it appears automatically. Leave "" to show the "AH" monogram instead.
+    // (A square/head-and-shoulders crop looks best.)
+    photo:     "assets/img/profile.jpg",
     title:     "Financial Analyst · FP&A & Modeling",
     tagline:   "FMVA & FPAP Certified · Financial Modeling · FP&A · Power BI",
     location:  "Dubai, UAE",
