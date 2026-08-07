@@ -129,6 +129,14 @@
       });
       var nt = el("nav-toggle");
       if (nt) nt.addEventListener("click", function () { el("nav-links").classList.toggle("open"); });
+
+      // Solidify the sticky header once the page is scrolled.
+      var onScroll = function () {
+        if (window.scrollY > 8) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
     }
 
     var footer = el("site-footer");
