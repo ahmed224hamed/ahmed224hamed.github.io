@@ -315,6 +315,11 @@ p  { margin: 0 0 1em; }
 .card .card-body { padding: 22px 24px; display: flex; flex-direction: column; flex: 1; }
 .card .card-body p { color: var(--muted); font-size: .95rem; }
 .card .card-foot { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; }
+/* headline result on featured project cards */
+.proj-highlight {
+  font-weight: 600; color: var(--navy-900); font-size: .95rem;
+  margin: 0 0 8px; font-feature-settings: "ss01", "tnum";
+}
 
 /* soft indigo tag pill */
 .badge {

@@ -205,6 +205,8 @@ window.SITE_DATA = {
       year: "",
       summary: "A full valuation of a supermarket business triangulating DCF, comparable-company " +
                "and precedent-transaction analysis into a single football-field range.",
+      // Headline shown on the home page "Featured work" card.
+      highlight: "Valuation range $4.25–$13.48/share · 10 peer comps",
       tools: ["Excel", "DCF", "Comparable Company Analysis", "Precedent Transactions", "EV/EBITDA", "P/E"],
       documents: [
         { label: "Football field — valuation range summary", file: "assets/docs/bizval-football-field.pdf" },
@@ -234,6 +236,7 @@ window.SITE_DATA = {
       year: "",
       summary: "A driver-based discounted-cash-flow model valuing a company from operating " +
                "assumptions to intrinsic share price, with scenario switching and sensitivity analysis.",
+      highlight: "~44% implied upside identified · WACC 9.7%",
       tools: ["Excel", "DCF", "WACC", "Scenario Analysis", "Sensitivity Analysis"],
       // Output is embedded first (the money slide); model & inputs are viewable too.
       documents: [
@@ -264,6 +267,7 @@ window.SITE_DATA = {
       year: "",
       summary: "An integrated quarterly budgeting & forecasting model linking the income statement, " +
                "cash flow and balance sheet, with margin analysis and trend charts.",
+      highlight: "3-statement forecast · EBITDA margin 62% → 67%",
       tools: ["Advanced Excel", "3-Statement Modelling", "Forecasting", "Budgeting", "Margin Analysis"],
       documents: [
         { label: "Graphs — revenue, EBITDA & margin trends", file: "assets/docs/fpa-graphs.pdf" },

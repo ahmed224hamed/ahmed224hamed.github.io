@@ -202,6 +202,22 @@
           '<span class="muted">' + esc(e.location) + ' · ' + esc(e.span) + '</span></div>' +
         roles + '</div>';
     }).join("");
+    // Top 3 projects, shown as real work right after the hero.
+    var featured = (D.projects || []).slice(0, 3).map(function (p) {
+      return '<a class="card reveal" href="project.html#' + encodeURIComponent(p.id) + '">' +
+        '<div class="card-top project">' +
+          '<div class="issuer">' + esc(p.category || "Project") + '</div>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+        '</div>' +
+        '<div class="card-body">' +
+          (p.highlight ? '<p class="proj-highlight">' + esc(p.highlight) + '</p>' : '') +
+          '<p>' + esc(p.summary) + '</p>' +
+          tags((p.tools || []).slice(0, 3)) +
+          '<div class="card-foot"><span class="badge">Case study</span>' +
+          '<span class="arrow" style="color:var(--accent);font-weight:600">Read →</span></div>' +
+        '</div>' +
+      '</a>';
+    }).join("");
     var certStrip = (D.certificates || []).map(function (c) {
       var badge = c.image
         ? '<img class="cert-chip-badge" src="' + esc(c.image) + '" alt="" onerror="this.style.display=\'none\'">'
@@ -235,15 +251,13 @@
       '</div></section>' +
 
       '<section><div class="container">' +
-        '<div class="section-head center">' +
-          '<span class="eyebrow">Explore</span>' +
-          '<h2>Where would you like to go?</h2>' +
+        '<div class="section-head">' +
+          '<span class="eyebrow">Featured work</span>' +
+          '<h2>Models and analysis that drive decisions</h2>' +
+          '<p class="lead">Each case study walks through the problem, the approach, and the result.</p>' +
         '</div>' +
-        '<div class="grid grid-3">' +
-          card3("🎓", "Certificates", "Verified qualifications from CFI, Coursera and Udacity — each with the official certificate.", "certificates.html") +
-          card3("📁", "Projects", "Case studies structured as Problem · Process · Solution · Result.", "projects.html") +
-          card3("✉️", "Contact / Hire", "Request a service, discuss a contract, or reach out about a role.", "contact.html") +
-        '</div>' +
+        '<div class="grid grid-3">' + featured + '</div>' +
+        '<div style="margin-top:24px"><a class="btn btn-outline" href="projects.html">View all projects →</a></div>' +
       '</div></section>' +
 
       '<section style="padding-top:0"><div class="container">' +
@@ -274,14 +288,6 @@
         '<div style="margin-top:20px"><a class="btn btn-outline" href="certificates.html">View all certificates →</a></div>' +
       '</div></section>' : '');
 
-    function card3(icon, title, desc, href) {
-      return '<a class="nav-card reveal" href="' + href + '">' +
-        '<div class="icon">' + icon + '</div>' +
-        '<h3>' + title + '</h3>' +
-        '<p class="muted">' + desc + '</p>' +
-        '<span class="arrow">Open →</span>' +
-      '</a>';
-    }
   }
 
   /* ---------- CERTIFICATES list ---------- */
