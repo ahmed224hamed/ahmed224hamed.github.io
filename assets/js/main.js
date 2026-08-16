@@ -200,6 +200,10 @@
       return '<div class="exp-company reveal">' +
         '<div class="exp-company-head"><h3 style="margin:0">' + esc(e.company) + '</h3>' +
           '<span class="muted">' + esc(e.location) + ' · ' + esc(e.span) + '</span></div>' +
+        // Official job title (as held on record). The entries below it are
+        // scope phases, not separate titles — keep this matching the CV.
+        (e.title ? '<div style="font-weight:600;color:var(--accent);margin:.15em 0 .6em">' +
+                   esc(e.title) + '</div>' : '') +
         roles + '</div>';
     }).join("");
     // Top 3 projects, shown as real work right after the hero.
@@ -276,7 +280,7 @@
         '<div class="section-head">' +
           '<span class="eyebrow">Experience</span>' +
           '<h2>10+ years in a regulated banking environment</h2>' +
-          '<p class="lead">Real business exposure — high-value government &amp; institutional accounts at one of the UAE\'s leading banks.</p>' +
+          '<p class="lead">Front-line financial operations for two Dubai government mandates at one of the UAE\'s leading banks — up to 600 transactions a day, reconciled, settled and reported.</p>' +
         '</div>' +
         '<div class="exp-list">' + exp + '</div>' +
       '</div></section>' : '') +

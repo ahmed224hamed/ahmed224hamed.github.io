@@ -48,20 +48,22 @@ window.SITE_DATA = {
 
     // Quick facts shown in the profile card on the home page.
     facts: [
-      { k: "Open to",  v: "Finance · FP&A · Treasury · Bank Operations" },
-      { k: "Focus",    v: "FP&A · Cash Management · Reporting" },
+      { k: "Open to",  v: "Financial Analyst · FP&A · Financial Modeling · Reporting" },
+      { k: "Focus",    v: "Modeling · Forecasting · Reporting & Dashboards" },
       { k: "Tools",    v: "Power BI · SQL · Advanced Excel (VBA)" },
       { k: "Education", v: "B.Com Accounting — Alexandria University" }
     ],
 
     // Core competency groups shown on the home page.
     competencies: [
-      { title: "Financial Operations & Cash Management",
-        items: ["Cash Position Monitoring", "Cash Flow Forecasting", "Liquidity Analysis", "Deposit Operations"] },
+      { title: "Banking Operations & Compliance",
+        items: ["Government Fee Collection & Settlement", "Reconciliation & Exception Management",
+                "High-Volume Transaction Processing", "AML/KYC · CBUAE Compliance"] },
       { title: "Financial Planning & Analysis (FP&A)",
         items: ["3-Statement Modelling", "DCF Valuation", "Scenario & Sensitivity Analysis", "Budgeting & Forecasting"] },
-      { title: "Reporting & Governance",
-        items: ["Financial & Management Reporting", "Reconciliations", "AML/KYC", "CBUAE Compliance"] },
+      { title: "Accounting & Reporting",
+        items: ["Financial & Management Reporting", "Income Statement · Balance Sheet · Cash Flow",
+                "Account Reconciliations", "Internal Controls"] },
       { title: "Data & Automation",
         items: ["Power BI", "SQL", "Power Query / Power Pivot / VBA", "Dashboard Development"] }
     ],
@@ -72,16 +74,24 @@ window.SITE_DATA = {
         company: "Commercial Bank of Dubai (CBD)",
         location: "Dubai, UAE",
         span: "Jan 2016 – Present",
+        // `title` is the official job title on record. The `roles` below are
+        // scope phases within it, not separate titles. This must stay identical
+        // to the CV — recruiters read one, then click through to the other.
+        title: "Bank Teller — Government Services Collection Operations",
         roles: [
-          { title: "Government Accounts & Financial Operations Analyst", span: "2023 – Present",
-            desc: "Manage daily financial operations for high-value government and institutional " +
-                  "accounts — cash-position monitoring, reconciliations, reporting and CBUAE compliance." },
-          { title: "Bank Teller & Branch Operations Team Leader", span: "2018 – 2023",
-            desc: "Led cash operations, vault governance and daily balancing in a high-volume " +
-                  "government/airport branch, with strong AML controls and reporting accuracy." },
-          { title: "Corporate Customer Support Team Leader", span: "2016 – 2018",
-            desc: "Supported corporate banking onboarding, account servicing and client relationship " +
-                  "management while ensuring regulatory compliance." }
+          { title: "Dubai Civil Defence (DCD) — Fee Collection Operations", span: "2023 – Present",
+            desc: "Front-line financial operations for CBD's DCD mandate — ~150 transactions a day, " +
+                  "fee assessment against tariff rules (including built-up-area drawing approvals), " +
+                  "daily reconciliation and settlement, and the annual transaction analysis supplied " +
+                  "to each of DCD's eight departments." },
+          { title: "GDRFA — Residency & Visa Fee Collection Operations", span: "2018 – 2023",
+            desc: "Residency, visa and entry-permit fee collections averaging ~300 transactions a day " +
+                  "and peaking at ~600 — including the Dubai International Airport operation as travel " +
+                  "recovered post-COVID, with daily balancing, reconciliation and AML/KYC controls." },
+          { title: "Corporate Client Support & Onboarding", span: "2016 – 2018",
+            desc: "Corporate client onboarding, account opening and documentation against KYC and " +
+                  "regulatory requirements, plus account servicing and query resolution with " +
+                  "relationship managers and operations units." }
         ]
       }
     ]
