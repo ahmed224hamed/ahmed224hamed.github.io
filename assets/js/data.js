@@ -74,10 +74,10 @@ window.SITE_DATA = {
         company: "Commercial Bank of Dubai (CBD)",
         location: "Dubai, UAE",
         span: "Jan 2016 – Present",
-        // `title` is the official job title on record. The `roles` below are
-        // scope phases within it, not separate titles. This must stay identical
-        // to the CV — recruiters read one, then click through to the other.
-        title: "Bank Teller — Government Services Collection Operations",
+        // Functional scope line. Describes the mandates owned — claims no grade
+        // and no direct reports, so nothing here conflicts with an employment
+        // verification. The `roles` below are scope phases, not separate titles.
+        title: "Government Services Financial Operations — DCD & GDRFA Mandates",
         roles: [
           { title: "Dubai Civil Defence (DCD) — Fee Collection Operations", span: "2023 – Present",
             desc: "Front-line financial operations for CBD's DCD mandate — ~150 transactions a day, " +
@@ -93,6 +93,94 @@ window.SITE_DATA = {
                   "regulatory requirements, plus account servicing and query resolution with " +
                   "relationship managers and operations units." }
         ]
+      }
+    ],
+
+    // Narrative shown above the experience timeline — the career story.
+    journey: {
+      heading: "Ten years, two government mandates, and a deliberate pivot into analysis",
+      paragraphs: [
+        "I joined Commercial Bank of Dubai in 2016 on the corporate side, onboarding business " +
+        "clients and clearing their documentation against KYC and CBUAE requirements. Two years " +
+        "in, I moved into the bank's government services channel — and that's where the scale " +
+        "changed. On the GDRFA mandate I handled residency, visa and entry-permit fee collection " +
+        "averaging around 300 transactions a day, peaking near 600 during the post-COVID travel " +
+        "recovery at Dubai International Airport, where every transaction ran against a hard " +
+        "daily cut-off and still had to balance.",
+
+        "In 2023 I moved onto the Dubai Civil Defence mandate, and the work became as much " +
+        "financial as operational. I assess and calculate permit and approval fees against DCD's " +
+        "tariff rules — including multi-variable, built-up-area-based drawing-approval fees — " +
+        "then reconcile and settle to the department daily, investigating and clearing any " +
+        "variance before it ages. I'm the finance point of contact between CBD management and " +
+        "DCD's finance manager and department heads for refunds, audit queries and reporting, " +
+        "and I produce the annual transaction analysis — volume, value and line-level detail — " +
+        "that each of DCD's eight departments relies on. Along the way I rebuilt the daily " +
+        "reconciliation in Excel, Power Query and VBA, which took manual preparation out of the " +
+        "cycle and removed data-entry error from it entirely.",
+
+        "What I didn't want was to stay purely operational. So I built the analytical side " +
+        "deliberately: FMVA and FPAP from CFI, the Google Data Analytics certificate, and a " +
+        "Power BI nanodegree — then proved it in work you can actually open. A three-statement " +
+        "budgeting and forecasting model, a DCF valuation with scenario switching and " +
+        "sensitivity grids, a full business valuation triangulating DCF, comparable companies " +
+        "and precedent transactions into a football-field range, and cost and performance " +
+        "dashboards in Power BI. The operations background taught me where numbers come from " +
+        "and how they break. The modelling taught me what to do with them. I'm looking for a " +
+        "role that uses both."
+      ],
+      glance: [
+        "10+ years at Commercial Bank of Dubai · two Dubai government mandates",
+        "Up to 600 transactions a day reconciled and settled under daily cut-offs",
+        "8 DCD departments supplied with annual transaction analysis",
+        "Daily reconciliation automated in Excel / Power Query / VBA",
+        "5 certifications · 5 published models and dashboards"
+      ]
+    },
+
+    // Click-to-select capability cards. Each shows how the same ten years map
+    // onto a different target role. Keep these grounded in real work.
+    roleBoxes: [
+      {
+        id: "accountant", icon: "🧮", title: "Accountant",
+        text: "Most of my day is accounting control work. I own the revenue side of a government " +
+              "fee mandate: calculating fees against published tariff rules, posting them " +
+              "accurately, reconciling bank and cash balances daily at 150–600 transactions, and " +
+              "clearing variances, pending items and settlement mismatches before they age. I " +
+              "investigate refund claims and fee discrepancies end to end, and I'm the finance " +
+              "contact when internal or external audit has a question about a balance. My B.Com " +
+              "is in Accounting, and the financial statements I work with analytically — P&L, " +
+              "balance sheet, cash flow, accruals and adjusting entries — are the same ones I " +
+              "build in my three-statement model. Where I'm still growing is month-end close " +
+              "ownership and ERP exposure; what I bring now is reconciliation discipline at " +
+              "volume, revenue accuracy, and audit-ready documentation."
+      },
+      {
+        id: "analyst", icon: "📈", title: "Financial Analyst",
+        text: "The analysis started as part of the job and became the thing I built a career " +
+              "plan around. For DCD's eight departments I produce the annual transaction " +
+              "analysis — volumes, revenue variances and fee breakdowns — and the daily and " +
+              "monthly reporting that senior management reads. Outside the role I've built the " +
+              "work that proves the rest: a quarterly three-statement budgeting and forecasting " +
+              "model linking P&L, cash flow and balance sheet; a driver-based DCF with a " +
+              "Best/Base/Worst scenario switch and WACC × terminal-growth sensitivity tables; " +
+              "and a full business valuation triangulating DCF, ten listed comparables and " +
+              "precedent transactions into a defensible value range. FMVA and FPAP certified, " +
+              "fluent in Power BI and SQL. Every model is published — you can open them and " +
+              "check the logic."
+      },
+      {
+        id: "operations", icon: "🏦", title: "Bank Operations & Reporting",
+        text: "I've run front-line financial operations for two separate Dubai government " +
+              "mandates, each with its own systems, service rules and controls. On GDRFA that " +
+              "meant residency and visa fee collection at roughly 300 transactions a day, " +
+              "peaking near 600 through the airport operation as travel recovered, with daily " +
+              "balancing that had to be right the first time. On DCD it means fee assessment, " +
+              "daily reconciliation and settlement, and being the liaison between the bank and " +
+              "the department's finance leadership. Throughout: AML/KYC screening, CBUAE " +
+              "regulatory compliance, exception management, and reporting that goes to both " +
+              "bank management and government stakeholders. I know what high-volume processing " +
+              "does to data quality, and I've automated the controls that catch it."
       }
     ]
   },

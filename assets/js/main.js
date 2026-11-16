@@ -206,6 +206,29 @@
                    esc(e.title) + '</div>' : '') +
         roles + '</div>';
     }).join("");
+    // Career narrative + "at a glance" highlights above the timeline.
+    var J = P.journey || {};
+    var journeyHtml = (J.paragraphs || []).map(function (t) {
+      return '<p>' + esc(t) + '</p>';
+    }).join("");
+    var glanceHtml = (J.glance || []).length
+      ? '<ul class="glance">' + J.glance.map(function (g) {
+          return '<li>' + esc(g) + '</li>';
+        }).join("") + '</ul>'
+      : '';
+    // Role boxes behave like tabs: one panel shown at a time, first open.
+    var roleTabs = (P.roleBoxes || []).map(function (b, i) {
+      return '<button type="button" class="role-box' + (i === 0 ? ' active' : '') + '" ' +
+        'data-role="' + esc(b.id) + '" aria-expanded="' + (i === 0 ? 'true' : 'false') + '">' +
+        '<span class="role-box-icon">' + b.icon + '</span>' +
+        '<span class="role-box-title">' + esc(b.title) + '</span>' +
+        '<span class="role-box-cue">See how it applies</span>' +
+      '</button>';
+    }).join("");
+    var rolePanels = (P.roleBoxes || []).map(function (b, i) {
+      return '<div class="role-panel' + (i === 0 ? ' active' : '') + '" data-panel="' + esc(b.id) + '">' +
+        '<p>' + esc(b.text) + '</p></div>';
+    }).join("");
     // Top 3 projects, shown as real work right after the hero.
     var featured = (D.projects || []).slice(0, 3).map(function (p) {
       return '<a class="card reveal" href="project.html#' + encodeURIComponent(p.id) + '">' +
@@ -279,10 +302,22 @@
       '<section style="padding-top:0"><div class="container">' +
         '<div class="section-head">' +
           '<span class="eyebrow">Experience</span>' +
-          '<h2>10+ years in a regulated banking environment</h2>' +
-          '<p class="lead">Front-line financial operations for two Dubai government mandates at one of the UAE\'s leading banks — up to 600 transactions a day, reconciled, settled and reported.</p>' +
+          '<h2>' + esc(J.heading || "10+ years in a regulated banking environment") + '</h2>' +
         '</div>' +
-        '<div class="exp-list">' + exp + '</div>' +
+        '<div class="journey">' + journeyHtml + '</div>' +
+        glanceHtml +
+        '<div class="exp-list" style="margin-top:30px">' + exp + '</div>' +
+      '</div></section>' : '') +
+
+      (roleTabs ?
+      '<section style="padding-top:0"><div class="container">' +
+        '<div class="section-head">' +
+          '<span class="eyebrow">Where I fit</span>' +
+          '<h2>Three ways this experience applies</h2>' +
+          '<p class="lead">Pick a role to see how the last ten years map onto it.</p>' +
+        '</div>' +
+        '<div class="role-boxes">' + roleTabs + '</div>' +
+        '<div class="role-panels">' + rolePanels + '</div>' +
       '</div></section>' : '') +
 
       (certStrip ?
@@ -295,6 +330,21 @@
         '<div style="margin-top:20px"><a class="btn btn-outline" href="certificates.html">View all certificates →</a></div>' +
       '</div></section>' : '');
 
+    // Role boxes act as tabs — selecting one reveals its paragraph below.
+    var allBoxes = root.querySelectorAll(".role-box");
+    [].forEach.call(allBoxes, function (box) {
+      box.addEventListener("click", function () {
+        var id = box.getAttribute("data-role");
+        [].forEach.call(allBoxes, function (x) {
+          var on = (x === box);
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+        [].forEach.call(root.querySelectorAll(".role-panel"), function (p) {
+          p.classList.toggle("active", p.getAttribute("data-panel") === id);
+        });
+      });
+    });
   }
 
   /* ---------- CERTIFICATES list ---------- */
