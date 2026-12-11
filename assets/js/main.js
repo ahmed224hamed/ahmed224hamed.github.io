@@ -436,6 +436,8 @@
     // official (verifiable) link.
     var certDoc = esc(c.certificatePdf || c.verifyUrl || "#");
     var certDocLabel = c.certificatePdf ? "View certificate (PDF) ↗" : "Open the official certificate ↗";
+    // Nothing to open yet (no PDF and no verify link) -> don't render a dead button.
+    var hasDoc = !!(c.certificatePdf || c.verifyUrl);
     // Separate online-verification link, shown only when it's a real, distinct URL.
     var hasVerify = !!c.verifyUrl && esc(c.verifyUrl) !== certDoc;
     var verifyBtn = hasVerify
@@ -454,8 +456,8 @@
           '<h2>About this certificate</h2>' +
           '<p>' + esc(c.about || c.summary) + '</p>' +
           '<h2>Certificate</h2>' + frame +
-          '<div class="cert-actions"><a class="btn btn-primary" href="' + certDoc +
-            '" target="_blank" rel="noopener">' + certDocLabel + '</a></div>' +
+          (hasDoc ? '<div class="cert-actions"><a class="btn btn-primary" href="' + certDoc +
+            '" target="_blank" rel="noopener">' + certDocLabel + '</a></div>' : '') +
         '</div>' +
         '<aside class="detail-side">' +
           (c.credentialId ?
@@ -464,7 +466,7 @@
               (c.year ? '<li><span class="muted">Issued</span><br>' + esc(c.year) + '</li>' : '') +
             '</ul>' : '') +
           '<h4>Skills covered</h4>' + (tags(c.skills) || '<p class="muted">—</p>') +
-          '<div style="margin-top:18px"><a class="btn btn-accent" style="width:100%;justify-content:center" href="' + certDoc + '" target="_blank" rel="noopener">' + (c.certificatePdf ? "View certificate (PDF) ↗" : "View official copy ↗") + '</a></div>' +
+          (hasDoc ? '<div style="margin-top:18px"><a class="btn btn-accent" style="width:100%;justify-content:center" href="' + certDoc + '" target="_blank" rel="noopener">' + (c.certificatePdf ? "View certificate (PDF) ↗" : "View official copy ↗") + '</a></div>' : '') +
           verifyBtn +
           '<div style="margin-top:10px"><a class="btn btn-outline" style="width:100%;justify-content:center" href="certificates.html">← All certificates</a></div>' +
         '</aside>' +

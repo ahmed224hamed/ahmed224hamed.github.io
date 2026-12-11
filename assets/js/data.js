@@ -22,8 +22,8 @@ window.SITE_DATA = {
     // and it appears automatically. Leave "" to show the "AH" monogram instead.
     // (A square/head-and-shoulders crop looks best.)
     photo:     "assets/img/profile.jpg",
-    title:     "Financial Analyst · FP&A & Modeling",
-    tagline:   "FMVA & FPAP Certified · Financial Modeling · FP&A · Power BI",
+    title:     "Treasury & Financial Operations · FP&A · Senior Accountant",
+    tagline:   "FMVA & FPAP Certified · AED 60m+ a year collected & settled · Banking + Accounting",
     location:  "Dubai, UAE",
     email:     "ahmed224hamed@gmail.com",  // used by the contact form & links
     phone:     "+971 55 664 8117",
@@ -37,32 +37,36 @@ window.SITE_DATA = {
     summary:   "I build financial models, forecasts, and dashboards that turn complex " +
                "data into decisions leadership can act on.",
     // A second, supporting line shown under the summary (kept short for a calm hero).
-    summarySub: "FMVA- & FPAP-certified Financial Analyst with 10+ years at one of the UAE's leading banks.",
+    summarySub: "FMVA- & FPAP-certified, 10+ years at one of the UAE's leading banks — AED 100k–400k " +
+                "collected and settled daily — alongside a Senior Accountant role running ERP, VAT and month-end.",
 
     // Small stats shown under the hero. Edit or remove any.
     stats: [
-      { value: "10+",  label: "Years experience" },
-      { value: "4",    label: "Certifications" },
-      { value: "CBD",  label: "Commercial Bank of Dubai" }
+      { value: "AED 60m+", label: "Collected & settled a year" },
+      { value: "10+",      label: "Years experience" },
+      { value: "5",        label: "Certifications" }
     ],
 
     // Quick facts shown in the profile card on the home page.
     facts: [
-      { k: "Open to",  v: "Financial Analyst · FP&A · Financial Modeling · Reporting" },
-      { k: "Focus",    v: "Modeling · Forecasting · Reporting & Dashboards" },
-      { k: "Tools",    v: "Power BI · SQL · Advanced Excel (VBA)" },
+      { k: "Open to",  v: "Treasury & Cash Ops · Financial Analyst / FP&A · Senior Accountant · Revenue Assurance" },
+      { k: "Focus",    v: "Reconciliation & Revenue Assurance · Modeling · Reporting" },
+      { k: "Tools",    v: "Horizon ERP · Power BI · SQL · Advanced Excel (VBA)" },
       { k: "Education", v: "B.Com Accounting — Alexandria University" }
     ],
 
     // Core competency groups shown on the home page.
     competencies: [
-      { title: "Banking Operations & Compliance",
-        items: ["Government Fee Collection & Settlement", "Reconciliation & Exception Management",
-                "High-Volume Transaction Processing", "AML/KYC · CBUAE Compliance"] },
+      { title: "Reconciliation, Settlement & Revenue Assurance",
+        items: ["Daily Reconciliation & Settlement", "Revenue Assurance & Exception Management",
+                "Government Fee Collection", "High-Volume Transaction Processing",
+                "AML/KYC · CBUAE Compliance"] },
       { title: "Financial Planning & Analysis (FP&A)",
         items: ["3-Statement Modelling", "DCF Valuation", "Scenario & Sensitivity Analysis", "Budgeting & Forecasting"] },
       { title: "Accounting & Reporting",
-        items: ["Financial & Management Reporting", "Income Statement · Balance Sheet · Cash Flow",
+        items: ["General Ledger · Horizon ERP", "UAE VAT Returns · Designated-Zone & Export Treatment",
+                "E-Invoicing (integration testing)", "Month-End Close & Trial Balance",
+                "Financial & Management Reporting", "Income Statement · Balance Sheet · Cash Flow",
                 "Account Reconciliations", "Internal Controls"] },
       { title: "Data & Automation",
         items: ["Power BI", "SQL", "Power Query / Power Pivot / VBA", "Dashboard Development"] }
@@ -71,19 +75,44 @@ window.SITE_DATA = {
     // Work experience shown on the home page (most recent first).
     experience: [
       {
+        company: "Al Amyal Mobile Trading",
+        location: "Dubai Free Zone, UAE",
+        span: "Q3 2026 – Present",
+        title: "Senior Accountant (part-time, concurrent with the CBD role)",
+        roles: [
+          { title: "General Ledger, VAT & Month-End — Mobile Handset Trading", span: "Q3 2026 – Present",
+            desc: "Own the general ledger in Horizon ERP for a free-zone handset import/export " +
+                  "business — purchases, sales, landed costs, inventory movements and supplier " +
+                  "and customer settlements. Prepare and file UAE VAT returns, applying " +
+                  "designated-zone and export treatment to cross-border handset movements. Run " +
+                  "bank, supplier and customer reconciliations through to trial balance, and " +
+                  "report monthly on margin by product line, aged receivables and payables, and " +
+                  "cash position. Part of the project team integrating e-invoicing into Horizon " +
+                  "through its testing phase, validating invoice data against ledger and VAT records." }
+        ]
+      },
+      {
         company: "Commercial Bank of Dubai (CBD)",
         location: "Dubai, UAE",
         span: "Jan 2016 – Present",
-        // Functional scope line. Describes the mandates owned — claims no grade
-        // and no direct reports, so nothing here conflicts with an employment
-        // verification. The `roles` below are scope phases, not separate titles.
-        title: "Government Services Financial Operations — DCD & GDRFA Mandates",
+        // Job title plus the mandate it covers. He guides colleagues and is the
+        // operational reference point — he does not line-manage anyone, so never
+        // write "leads a team" or "manages" here.
+        title: "Senior Officer — Government Services Financial Operations & Reporting (Dubai Civil Defence Mandate)",
         roles: [
-          { title: "Dubai Civil Defence (DCD) — Fee Collection Operations", span: "2023 – Present",
-            desc: "Front-line financial operations for CBD's DCD mandate — ~150 transactions a day, " +
-                  "fee assessment against tariff rules (including built-up-area drawing approvals), " +
-                  "daily reconciliation and settlement, and the annual transaction analysis supplied " +
-                  "to each of DCD's eight departments." },
+          { title: "Dubai Civil Defence (DCD) — Fee Collection, Settlement & Reporting", span: "2023 – Present",
+            desc: "CBD is the appointed collection and settlement agent for Dubai Government " +
+                  "departments, and I run the DCD fee-income channel: AED 100,000–400,000 " +
+                  "collected daily — roughly AED 60m+ a year — assessed against DCD tariff rules " +
+                  "including multi-variable built-up-area drawing-approval fees, then reconciled " +
+                  "and settled with end-of-day balancing and no unreconciled leakage across core " +
+                  "banking ledgers, CBUAE standards and municipal systems. I guide 5 colleagues " +
+                  "(2 at head office, 3 across service locations) as the operational reference " +
+                  "point for both CBD staff and DCD officers, reporting into CBD's verification " +
+                  "team, and I'm the sole finance contact for internal and external audit queries, " +
+                  "departmental balance queries, refunds and dispute escalations. I produce daily " +
+                  "and periodic collection reporting for bank management plus the annual " +
+                  "transaction analysis supplied to each of DCD's eight departments." },
           { title: "GDRFA — Residency & Visa Fee Collection Operations", span: "2018 – 2023",
             desc: "Residency, visa and entry-permit fee collections averaging ~300 transactions a day " +
                   "and peaking at ~600 — including the Dubai International Airport operation as travel " +
@@ -98,7 +127,7 @@ window.SITE_DATA = {
 
     // Narrative shown above the experience timeline — the career story.
     journey: {
-      heading: "Ten years, two government mandates, and a deliberate pivot into analysis",
+      heading: "Ten years moving public money, and a deliberate build into accounting and analysis",
       paragraphs: [
         "I joined Commercial Bank of Dubai in 2016 on the corporate side, onboarding business " +
         "clients and clearing their documentation against KYC and CBUAE requirements. Two years " +
@@ -108,16 +137,30 @@ window.SITE_DATA = {
         "recovery at Dubai International Airport, where every transaction ran against a hard " +
         "daily cut-off and still had to balance.",
 
-        "In 2023 I moved onto the Dubai Civil Defence mandate, and the work became as much " +
-        "financial as operational. I assess and calculate permit and approval fees against DCD's " +
-        "tariff rules — including multi-variable, built-up-area-based drawing-approval fees — " +
-        "then reconcile and settle to the department daily, investigating and clearing any " +
-        "variance before it ages. I'm the finance point of contact between CBD management and " +
-        "DCD's finance manager and department heads for refunds, audit queries and reporting, " +
-        "and I produce the annual transaction analysis — volume, value and line-level detail — " +
-        "that each of DCD's eight departments relies on. Along the way I rebuilt the daily " +
-        "reconciliation in Excel, Power Query and VBA, which took manual preparation out of the " +
-        "cycle and removed data-entry error from it entirely.",
+        "In 2023 I moved onto the Dubai Civil Defence mandate, where CBD acts as the appointed " +
+        "collection and settlement agent for the department. Today I run that fee-income channel: " +
+        "AED 100,000 to 400,000 collected daily — roughly AED 60m+ a year — assessed against DCD " +
+        "tariff rules including multi-variable, built-up-area-based drawing-approval fees, then " +
+        "reconciled and settled with end-of-day balancing and no unreconciled leakage across core " +
+        "banking ledgers, CBUAE standards and municipal systems. I guide five colleagues across " +
+        "head office and the service locations as the operational reference point for both CBD " +
+        "staff and DCD officers, and I'm the sole finance contact for audit queries, departmental " +
+        "balance queries, refunds and dispute escalations. I produce the daily and periodic " +
+        "collection reporting bank management reads, plus the annual transaction analysis each of " +
+        "DCD's eight departments relies on. Along the way I rebuilt the recurring reconciliation " +
+        "and reporting pack in Advanced Excel, Power Query and VBA — over 40% less manual " +
+        "preparation time, data-entry error out of the cycle, and capacity freed without adding " +
+        "headcount.",
+
+        "In 2026 I took on a second, part-time role as Senior Accountant at Al Amyal Mobile " +
+        "Trading, a free-zone handset import/export business — deliberately, to close the one " +
+        "gap the banking side couldn't. It put me in a general ledger end to end: purchases, " +
+        "sales, landed costs, inventory movements and settlements in Horizon ERP, UAE VAT returns " +
+        "with designated-zone and export treatment, reconciliations through to trial balance, and " +
+        "monthly reporting on margin by product line, aged receivables and payables and cash " +
+        "position. I'm also part of the project team integrating e-invoicing into Horizon, working " +
+        "through its testing phase to validate invoice data against the ledger and VAT records. " +
+        "The bank gives me scale and control; this gives me the full accounting cycle.",
 
         "What I didn't want was to stay purely operational. So I built the analytical side " +
         "deliberately: FMVA and FPAP from CFI, the Google Data Analytics certificate, and a " +
@@ -130,10 +173,12 @@ window.SITE_DATA = {
         "role that uses both."
       ],
       glance: [
+        "AED 100k–400k collected and settled daily — roughly AED 60m+ a year",
         "10+ years at Commercial Bank of Dubai · two Dubai government mandates",
-        "Up to 600 transactions a day reconciled and settled under daily cut-offs",
+        "Guides 5 colleagues as the operational reference point for CBD and DCD",
+        "Senior Accountant at Al Amyal Mobile Trading — Horizon ERP, UAE VAT, month-end",
         "8 DCD departments supplied with annual transaction analysis",
-        "Daily reconciliation automated in Excel / Power Query / VBA",
+        "Reconciliation pack rebuilt in Excel / Power Query / VBA — 40%+ less manual prep",
         "5 certifications · 5 published models and dashboards"
       ]
     },
@@ -151,9 +196,14 @@ window.SITE_DATA = {
               "contact when internal or external audit has a question about a balance. My B.Com " +
               "is in Accounting, and the financial statements I work with analytically — P&L, " +
               "balance sheet, cash flow, accruals and adjusting entries — are the same ones I " +
-              "build in my three-statement model. Where I'm still growing is month-end close " +
-              "ownership and ERP exposure; what I bring now is reconciliation discipline at " +
-              "volume, revenue accuracy, and audit-ready documentation."
+              "build in my three-statement model. Alongside the bank I hold a Senior Accountant " +
+              "role at a free-zone trading company, where I run the general ledger end to end in " +
+              "Horizon ERP — purchases, sales, landed costs and inventory — file UAE VAT returns " +
+              "with designated-zone and export treatment, reconcile through to trial balance, and " +
+              "report monthly on margin, aged receivables and payables and cash position. I'm " +
+              "also on the project team integrating e-invoicing into Horizon, through its testing " +
+              "phase. Reconciliation discipline at volume from the bank, the full accounting cycle " +
+              "from the trading side."
       },
       {
         id: "analyst", icon: "📈", title: "Financial Analyst",
@@ -175,12 +225,27 @@ window.SITE_DATA = {
               "mandates, each with its own systems, service rules and controls. On GDRFA that " +
               "meant residency and visa fee collection at roughly 300 transactions a day, " +
               "peaking near 600 through the airport operation as travel recovered, with daily " +
-              "balancing that had to be right the first time. On DCD it means fee assessment, " +
-              "daily reconciliation and settlement, and being the liaison between the bank and " +
-              "the department's finance leadership. Throughout: AML/KYC screening, CBUAE " +
-              "regulatory compliance, exception management, and reporting that goes to both " +
-              "bank management and government stakeholders. I know what high-volume processing " +
-              "does to data quality, and I've automated the controls that catch it."
+              "balancing that had to be right the first time. On DCD I run the fee-income " +
+              "channel at AED 100k–400k a day, and I'm the operational reference point the " +
+              "channel runs through — guiding five colleagues across head office and the service " +
+              "locations, and the point both CBD staff and DCD officers come to when something " +
+              "doesn't reconcile. Throughout: AML/KYC screening, CBUAE regulatory compliance, " +
+              "exception management, and reporting that goes to both bank management and " +
+              "government stakeholders. I know what high-volume processing does to data quality, " +
+              "and I've automated the controls that catch it."
+      },
+      {
+        id: "treasury", icon: "💰", title: "Treasury & Cash Operations",
+        text: "The DCD mandate is, in practice, a daily treasury operation. AED 100,000 to " +
+              "400,000 comes in each day and has to be positioned, balanced and settled to the " +
+              "department against a same-day cut-off — roughly AED 60m+ a year moving through " +
+              "the channel. That means a live daily cash position, end-of-day balancing with no " +
+              "unreconciled leakage across core banking ledgers and municipal systems, bank " +
+              "reconciliation as a daily discipline rather than a month-end exercise, and " +
+              "settlement under time pressure where a break has to be found and cleared the same " +
+              "day. On the trading side I manage cash position reporting and supplier and " +
+              "customer settlement cycles, and cash-flow forecasting is built into the FP&A and " +
+              "DCF models I've published."
       }
     ]
   },
@@ -266,6 +331,22 @@ window.SITE_DATA = {
       skills: ["Power BI", "DAX", "Data Modelling", "Dashboards"],
       verifyUrl: "https://www.udacity.com/certificate/e/021e517a-4c8c-11ee-a6e3-7bbe3b77f0c1",
       certificatePdf: "assets/docs/power-bi.pdf",
+      image: ""
+    },
+    {
+      id: "ai-for-finance",
+      name: "AI for Finance Specialization (Forecasting & Workflows)",
+      issuer: "Corporate Finance Institute (CFI)",
+      year: "",
+      summary: "Applying AI to financial forecasting and finance workflows.",
+      about: "A CFI specialization covering how AI is applied inside finance — forecasting " +
+             "techniques, automating repetitive finance workflows, and using AI tooling " +
+             "alongside existing models and reporting processes.",
+      skills: ["AI for Finance", "Forecasting", "Workflow Automation"],
+      // TODO: add the credential URL from your CFI account (credentials.corporatefinanceinstitute.com).
+      verifyUrl: "",
+      // TODO: add the certificate PDF as assets/docs/ai-for-finance.pdf if you want it embedded.
+      certificatePdf: "",
       image: ""
     }
   ],
@@ -465,6 +546,8 @@ window.SITE_DATA = {
       desc: "Budgets, rolling forecasts, variance analysis and management reporting." },
     { icon: "🧮", title: "Dashboards & Reporting Automation",
       desc: "Power BI dashboards and automated Excel/SQL reporting for KPIs and cash flow." },
+    { icon: "🧾", title: "Accounting, VAT & E-Invoicing Support",
+      desc: "Bookkeeping, UAE VAT returns and e-invoicing readiness for free-zone trading companies." },
     { icon: "🤝", title: "Consulting / Hiring / Contract",
       desc: "Full-time roles, freelance engagements, or advisory on finance operations." }
   ]
