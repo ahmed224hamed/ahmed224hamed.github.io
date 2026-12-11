@@ -75,23 +75,6 @@ window.SITE_DATA = {
     // Work experience shown on the home page (most recent first).
     experience: [
       {
-        company: "Al Amyal Mobile Trading",
-        location: "Dubai Free Zone, UAE",
-        span: "Q3 2026 – Present",
-        title: "Senior Accountant (part-time, concurrent with the CBD role)",
-        roles: [
-          { title: "General Ledger, VAT & Month-End — Mobile Handset Trading", span: "Q3 2026 – Present",
-            desc: "Own the general ledger in Horizon ERP for a free-zone handset import/export " +
-                  "business — purchases, sales, landed costs, inventory movements and supplier " +
-                  "and customer settlements. Prepare and file UAE VAT returns, applying " +
-                  "designated-zone and export treatment to cross-border handset movements. Run " +
-                  "bank, supplier and customer reconciliations through to trial balance, and " +
-                  "report monthly on margin by product line, aged receivables and payables, and " +
-                  "cash position. Part of the project team integrating e-invoicing into Horizon " +
-                  "through its testing phase, validating invoice data against ledger and VAT records." }
-        ]
-      },
-      {
         company: "Commercial Bank of Dubai (CBD)",
         location: "Dubai, UAE",
         span: "Jan 2016 – Present",
@@ -152,8 +135,8 @@ window.SITE_DATA = {
         "preparation time, data-entry error out of the cycle, and capacity freed without adding " +
         "headcount.",
 
-        "In 2026 I took on a second, part-time role as Senior Accountant at Al Amyal Mobile " +
-        "Trading, a free-zone handset import/export business — deliberately, to close the one " +
+        "In 2026 I took on a second, part-time Senior Accountant role at a free-zone handset " +
+        "import/export business — deliberately, to close the one " +
         "gap the banking side couldn't. It put me in a general ledger end to end: purchases, " +
         "sales, landed costs, inventory movements and settlements in Horizon ERP, UAE VAT returns " +
         "with designated-zone and export treatment, reconciliations through to trial balance, and " +
@@ -176,7 +159,7 @@ window.SITE_DATA = {
         "AED 100k–400k collected and settled daily — roughly AED 60m+ a year",
         "10+ years at Commercial Bank of Dubai · two Dubai government mandates",
         "Guides 5 colleagues as the operational reference point for CBD and DCD",
-        "Senior Accountant at Al Amyal Mobile Trading — Horizon ERP, UAE VAT, month-end",
+        "Senior Accountant (part-time) — Horizon ERP, UAE VAT, month-end",
         "8 DCD departments supplied with annual transaction analysis",
         "Reconciliation pack rebuilt in Excel / Power Query / VBA — 40%+ less manual prep",
         "5 certifications · 5 published models and dashboards"
@@ -196,8 +179,9 @@ window.SITE_DATA = {
               "contact when internal or external audit has a question about a balance. My B.Com " +
               "is in Accounting, and the financial statements I work with analytically — P&L, " +
               "balance sheet, cash flow, accruals and adjusting entries — are the same ones I " +
-              "build in my three-statement model. Alongside the bank I hold a Senior Accountant " +
-              "role at a free-zone trading company, where I run the general ledger end to end in " +
+              "build in my three-statement model. Alongside the bank I hold a part-time Senior " +
+              "Accountant role at Al Amyal Mobile Trading, a Dubai free-zone handset " +
+              "import/export business, where I run the general ledger end to end in " +
               "Horizon ERP — purchases, sales, landed costs and inventory — file UAE VAT returns " +
               "with designated-zone and export treatment, reconcile through to trial balance, and " +
               "report monthly on margin, aged receivables and payables and cash position. I'm " +
